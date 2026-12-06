@@ -157,32 +157,34 @@ export function renderConfigPage(container) {
           <div class="simulation-params-content">
             <div class="param-group">
               <div class="param-header">
-                <div class="param-title" data-i18n="config_simulation_params_params_sim_count_title">计算次数</div>
+                <div class="param-title" id="sim-count-label" data-i18n="config_simulation_params_params_sim_count_title">计算次数</div>
+                <details class="inline-help">
+                  <summary data-i18n-title="sidebar_tooltip_help" title="帮助"></summary>
+                  <p data-i18n="config_simulation_params_params_sim_count_description"></p>
+                </details>
                 <button class="param-reset-btn" data-param="sim-count" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">🔄</button>
               </div>
-              <div class="param-description" data-i18n="config_simulation_params_params_sim_count_description">
-                每次点击“开始计算”执行的模拟次数。较大的次数可以得到更稳定的平均值，但会增加计算耗时。默认值10。
-              </div>
               <div class="drag-area-content">
-                <input type="range" id="sim-count-range" class="drag-area-range" min="1" max="100" step="1" value="10">
+                <input aria-labelledby="sim-count-label" type="range" id="sim-count-range" class="drag-area-range" min="1" max="100" step="1" value="10">
                 <div class="input-with-unit-wrapper">
-                  <input type="text" id="sim-count-input" class="drag-area-input" value="10">
+                  <input aria-labelledby="sim-count-label" type="text" id="sim-count-input" class="drag-area-input" value="10">
                 </div>
               </div>
             </div>
             <!-- PI 参数配置 -->
             <div class="param-group">
               <div class="param-header">
-                <div class="param-title" data-i18n="config_simulation_params_params_pi_title">π (PI)</div>
+                <div class="param-title" id="pi-label" data-i18n="config_simulation_params_params_pi_title">π (PI)</div>
+                <details class="inline-help">
+                  <summary data-i18n-title="sidebar_tooltip_help" title="帮助"></summary>
+                  <p data-i18n="config_simulation_params_params_pi_description"></p>
+                </details>
                 <button class="param-reset-btn" data-param="pi" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">🔄</button>
               </div>
-              <div class="param-description" data-i18n="config_simulation_params_params_pi_description">
-                圆周率常数，用于计算圆形面积和周长。通常使用3.1415926，除非有特殊需求，建议保持默认值。
-              </div>
               <div class="drag-area-content">
-                <input type="range" id="pi-range" class="drag-area-range" min="3.14" max="3.15" step="0.0001" value="3.1415926">
+                <input aria-labelledby="pi-label" type="range" id="pi-range" class="drag-area-range" min="3.14" max="3.15" step="0.0001" value="3.1415926">
                 <div class="input-with-unit-wrapper">
-                  <input type="text" id="pi-input" class="drag-area-input" value="3.1415926">
+                  <input aria-labelledby="pi-label" type="text" id="pi-input" class="drag-area-input" value="3.1415926">
                 </div>
               </div>
             </div>
@@ -190,16 +192,17 @@ export function renderConfigPage(container) {
             <!-- SNG_R2_TO_R1 参数配置 -->
             <div class="param-group">
               <div class="param-header">
-                <div class="param-title" data-i18n="config_simulation_params_params_r2r1_title">容器半径比 (R2/R1)</div>
+                <div class="param-title" id="r2r1-label" data-i18n="config_simulation_params_params_r2r1_title">容器半径比 (R2/R1)</div>
+                <details class="inline-help">
+                  <summary data-i18n-title="sidebar_tooltip_help" title="帮助"></summary>
+                  <p data-i18n="config_simulation_params_params_r2r1_description"></p>
+                </details>
                 <button class="param-reset-btn" data-param="r2r1" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">🔄</button>
               </div>
-              <div class="param-description" data-i18n="config_simulation_params_params_r2r1_description">
-                外部容器半径与内部填充区域半径的比率。值越大，预留空间越多，但可能影响填充效率。默认值1.01通常能平衡空间利用和计算效率。
-              </div>
               <div class="drag-area-content">
-                <input type="range" id="r2r1-range" class="drag-area-range" min="1" max="1.1" step="0.001" value="1.01">
+                <input aria-labelledby="r2r1-label" type="range" id="r2r1-range" class="drag-area-range" min="1" max="1.1" step="0.001" value="1.01">
                 <div class="input-with-unit-wrapper">
-                  <input type="text" id="r2r1-input" class="drag-area-input" value="1.01">
+                  <input aria-labelledby="r2r1-label" type="text" id="r2r1-input" class="drag-area-input" value="1.01">
                 </div>
               </div>
             </div>
@@ -207,16 +210,17 @@ export function renderConfigPage(container) {
             <!-- ACCELERATION 参数配置 -->
             <div class="param-group">
               <div class="param-header">
-                <div class="param-title" data-i18n="config_simulation_params_params_acceleration_title">加速系数</div>
+                <div class="param-title" id="accel-label" data-i18n="config_simulation_params_params_acceleration_title">加速系数</div>
+                <details class="inline-help">
+                  <summary data-i18n-title="sidebar_tooltip_help" title="帮助"></summary>
+                  <p data-i18n="config_simulation_params_params_acceleration_description"></p>
+                </details>
                 <button class="param-reset-btn" data-param="accel" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">🔄</button>
               </div>
-              <div class="param-description" data-i18n="config_simulation_params_params_acceleration_description">
-                圆形每步互相推开的强度系数。较大的值可以加快收敛速度，但可能导致不稳定；较小的值收敛更稳定但计算较慢。默认值1.7在速度和稳定性之间取得平衡。
-              </div>
               <div class="drag-area-content">
-                <input type="range" id="accel-range" class="drag-area-range" min="1" max="3" step="0.1" value="1.7">
+                <input aria-labelledby="accel-label" type="range" id="accel-range" class="drag-area-range" min="1" max="3" step="0.1" value="1.7">
                 <div class="input-with-unit-wrapper">
-                  <input type="text" id="accel-input" class="drag-area-input" value="1.7">
+                  <input aria-labelledby="accel-label" type="text" id="accel-input" class="drag-area-input" value="1.7">
                 </div>
               </div>
             </div>
@@ -224,16 +228,17 @@ export function renderConfigPage(container) {
             <!-- WEIGHT_FACTOR 参数配置 -->
             <div class="param-group">
               <div class="param-header">
-                <div class="param-title" data-i18n="config_simulation_params_params_weight_factor_title">质量因子</div>
+                <div class="param-title" id="weight-label" data-i18n="config_simulation_params_params_weight_factor_title">质量因子</div>
+                <details class="inline-help">
+                  <summary data-i18n-title="sidebar_tooltip_help" title="帮助"></summary>
+                  <p data-i18n="config_simulation_params_params_weight_factor_description"></p>
+                </details>
                 <button class="param-reset-btn" data-param="weight" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">🔄</button>
               </div>
-              <div class="param-description" data-i18n="config_simulation_params_params_weight_factor_description">
-                质量计算的指数(r^WF)，影响大圆推小圆的程度。较大的值会使大直径导线的影响更显著，较小的值则使各导线影响更均匀。默认值2.0适用于大多数情况。
-              </div>
               <div class="drag-area-content">
-                <input type="range" id="weight-range" class="drag-area-range" min="1" max="5" step="0.1" value="2">
+                <input aria-labelledby="weight-label" type="range" id="weight-range" class="drag-area-range" min="1" max="5" step="0.1" value="2">
                 <div class="input-with-unit-wrapper">
-                  <input type="text" id="weight-input" class="drag-area-input" value="2">
+                  <input aria-labelledby="weight-label" type="text" id="weight-input" class="drag-area-input" value="2">
                 </div>
               </div>
             </div>
@@ -241,16 +246,17 @@ export function renderConfigPage(container) {
             <!-- CONVERGENCE_THRESHOLD 参数配置 -->
             <div class="param-group">
               <div class="param-header">
-                <div class="param-title" data-i18n="config_simulation_params_params_convergence_threshold_title">收敛阈值</div>
+                <div class="param-title" id="conv-label" data-i18n="config_simulation_params_params_convergence_threshold_title">收敛阈值</div>
+                <details class="inline-help">
+                  <summary data-i18n-title="sidebar_tooltip_help" title="帮助"></summary>
+                  <p data-i18n="config_simulation_params_params_convergence_threshold_description"></p>
+                </details>
                 <button class="param-reset-btn" data-param="conv" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">🔄</button>
               </div>
-              <div class="param-description" data-i18n="config_simulation_params_params_convergence_threshold_description">
-                收敛判定阈值，表示平均穿透深度与半径的比值。值越小要求精度越高但计算时间更长，值越大计算更快但精度较低。默认值0.001在精度和速度间取得良好平衡。
-              </div>
               <div class="drag-area-content">
-                <input type="range" id="conv-range" class="drag-area-range" min="0.0001" max="0.01" step="0.0001" value="0.0012">
+                <input aria-labelledby="conv-label" type="range" id="conv-range" class="drag-area-range" min="0.0001" max="0.01" step="0.0001" value="0.0012">
                 <div class="input-with-unit-wrapper">
-                  <input type="text" id="conv-input" class="drag-area-input" value="0.0012">
+                  <input aria-labelledby="conv-label" type="text" id="conv-input" class="drag-area-input" value="0.0012">
                 </div>
               </div>
             </div>
@@ -258,16 +264,17 @@ export function renderConfigPage(container) {
             <!-- MAX_ITERATIONS_RUNPACKING 参数配置 -->
             <div class="param-group">
               <div class="param-header">
-                <div class="param-title" data-i18n="config_simulation_params_params_max_iterations_run_title">主循环最大迭代次数</div>
+                <div class="param-title" id="max-iter-run-label" data-i18n="config_simulation_params_params_max_iterations_run_title">主循环最大迭代次数</div>
+                <details class="inline-help">
+                  <summary data-i18n-title="sidebar_tooltip_help" title="帮助"></summary>
+                  <p data-i18n="config_simulation_params_params_max_iterations_run_description"></p>
+                </details>
                 <button class="param-reset-btn" data-param="max-iter-run" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">🔄</button>
               </div>
-              <div class="param-description" data-i18n="config_simulation_params_params_max_iterations_run_description">
-                主填充循环的安全中断迭代次数。如果超过此次数仍未收敛，将终止计算。较大的值可以处理更复杂的情况，但可能增加计算时间。默认值500适用于大多数情况。
-              </div>
               <div class="drag-area-content">
-                <input type="range" id="max-iter-run-range" class="drag-area-range" min="100" max="1000" step="10" value="500">
+                <input aria-labelledby="max-iter-run-label" type="range" id="max-iter-run-range" class="drag-area-range" min="100" max="1000" step="10" value="500">
                 <div class="input-with-unit-wrapper">
-                  <input type="text" id="max-iter-run-input" class="drag-area-input" value="500">
+                  <input aria-labelledby="max-iter-run-label" type="text" id="max-iter-run-input" class="drag-area-input" value="500">
                 </div>
               </div>
             </div>
@@ -275,16 +282,17 @@ export function renderConfigPage(container) {
             <!-- MAX_ITERATIONS_PACKSTEP 参数配置 -->
             <div class="param-group">
               <div class="param-header">
-                <div class="param-title" data-i18n="config_simulation_params_params_max_iterations_step_title">单步最大迭代次数</div>
+                <div class="param-title" id="max-iter-step-label" data-i18n="config_simulation_params_params_max_iterations_step_title">单步最大迭代次数</div>
+                <details class="inline-help">
+                  <summary data-i18n-title="sidebar_tooltip_help" title="帮助"></summary>
+                  <p data-i18n="config_simulation_params_params_max_iterations_step_description"></p>
+                </details>
                 <button class="param-reset-btn" data-param="max-iter-step" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">🔄</button>
               </div>
-              <div class="param-description" data-i18n="config_simulation_params_params_max_iterations_step_description">
-                每个主循环步骤中，在调整容器大小之前的最大迭代次数。较大的值可以提高每步的精度，但会增加计算时间。默认值15通常能满足精度要求。
-              </div>
               <div class="drag-area-content">
-                <input type="range" id="max-iter-step-range" class="drag-area-range" min="5" max="30" step="1" value="15">
+                <input aria-labelledby="max-iter-step-label" type="range" id="max-iter-step-range" class="drag-area-range" min="5" max="30" step="1" value="15">
                 <div class="input-with-unit-wrapper">
-                  <input type="text" id="max-iter-step-input" class="drag-area-input" value="15">
+                  <input aria-labelledby="max-iter-step-label" type="text" id="max-iter-step-input" class="drag-area-input" value="15">
                 </div>
               </div>
             </div>
@@ -292,16 +300,17 @@ export function renderConfigPage(container) {
             <!-- CONTAINER_ADJUST_FACTOR 参数配置 -->
             <div class="param-group">
               <div class="param-header">
-                <div class="param-title" data-i18n="config_simulation_params_params_container_adjust_title">容器调整系数</div>
+                <div class="param-title" id="container-adjust-label" data-i18n="config_simulation_params_params_container_adjust_title">容器调整系数</div>
+                <details class="inline-help">
+                  <summary data-i18n-title="sidebar_tooltip_help" title="帮助"></summary>
+                  <p data-i18n="config_simulation_params_params_container_adjust_description"></p>
+                </details>
                 <button class="param-reset-btn" data-param="container-adjust" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">🔄</button>
               </div>
-              <div class="param-description" data-i18n="config_simulation_params_params_container_adjust_description">
-                根据穿透情况调整容器大小的幅度。较大的值调整更激进可能导致不稳定，较小的值调整更平缓但收敛较慢。默认值0.05提供了稳定性和收敛速度的良好平衡。
-              </div>
               <div class="drag-area-content">
-                <input type="range" id="container-adjust-range" class="drag-area-range" min="0.01" max="0.2" step="0.01" value="0.05">
+                <input aria-labelledby="container-adjust-label" type="range" id="container-adjust-range" class="drag-area-range" min="0.01" max="0.2" step="0.01" value="0.05">
                 <div class="input-with-unit-wrapper">
-                  <input type="text" id="container-adjust-input" class="drag-area-input" value="0.05">
+                  <input aria-labelledby="container-adjust-label" type="text" id="container-adjust-input" class="drag-area-input" value="0.05">
                 </div>
               </div>
             </div>
@@ -360,18 +369,6 @@ export function renderConfigPage(container) {
     );
     if (!tableBody) return;
     tableBody.innerHTML = "";
-    if (currentDisplayData.length === 0) {
-      const tr = document.createElement("tr");
-      const td = document.createElement("td");
-      td.colSpan = 6;
-      td.style.textAlign = "center";
-      td.style.padding = "20px";
-      td.dataset.emptyState = "true";
-      td.textContent = i18n.getMessage("config_standard_wires_table_no_data");
-      tr.appendChild(td);
-      tableBody.appendChild(tr);
-      return;
-    }
     // 获取所有线规（标准库+自定义合并）
     const allGauges = getEffectiveStandardWires().map((w) =>
       String(w.gauge).trim(),

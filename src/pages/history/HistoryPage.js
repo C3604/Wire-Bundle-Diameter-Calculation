@@ -62,8 +62,9 @@ export function renderHistoryPage(container) {
     if (historyTableBody) {
       try {
         const history = getJSON("calculationHistory", []);
+        historyTableBody.innerHTML = "";
+        clearHistoryBtn.disabled = exportCsvBtn.disabled = history.length === 0;
         if (history.length > 0) {
-          historyTableBody.innerHTML = ""; // 清空现有行
           // 为了更好的可读性，后保存的记录显示在前面
           history
             .slice()
@@ -146,27 +147,17 @@ export function renderHistoryPage(container) {
 
               historyTableBody.appendChild(tr);
             });
-        } else {
-          const trEmpty = document.createElement("tr");
-          const tdEmpty = document.createElement("td");
-          tdEmpty.colSpan = 10;
-          tdEmpty.style.textAlign = "center";
-          tdEmpty.style.padding = "20px";
-          tdEmpty.dataset.emptyState = "true";
-          tdEmpty.textContent = i18n.getMessage("history_message_no_records");
-          trEmpty.appendChild(tdEmpty);
-          historyTableBody.innerHTML = "";
-          historyTableBody.appendChild(trEmpty);
         }
       } catch (e) {
         console.error("加载历史记录失败:", e);
+        clearHistoryBtn.disabled = exportCsvBtn.disabled = true;
         historyTableBody.innerHTML = "";
         const trErr = document.createElement("tr");
         const tdErr = document.createElement("td");
         tdErr.colSpan = 10;
         tdErr.style.textAlign = "center";
         tdErr.style.padding = "20px";
-        tdErr.dataset.emptyState = "true";
+        tdErr.setAttribute("role", "alert");
         tdErr.textContent = i18n.getMessage("history_message_load_error");
         trErr.appendChild(tdErr);
         historyTableBody.appendChild(trErr);

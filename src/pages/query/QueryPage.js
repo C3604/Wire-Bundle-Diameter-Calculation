@@ -15,6 +15,7 @@ export function renderQueryPage(container) {
             </label>
           </div>
           <div class="group-actions">
+            <output id="query-count" class="query-count"></output>
             <button class="calc-table-btn" id="btn-query-reset"><span class="emoji">🧹</span><span class="text" data-i18n="query_button_reset">重置条件</span></button>
           </div>
         </div>
@@ -70,7 +71,6 @@ export function renderQueryPage(container) {
               <tbody></tbody>
             </table>
           </div>
-          <div id="query-empty" class="u-hidden empty-state" data-i18n="query_empty_hint">没有匹配的记录，请调整筛选条件。</div>
         </div>
       </div>
     </div>
@@ -84,7 +84,7 @@ export function renderQueryPage(container) {
     const selConductorDesignEl = container.querySelector("#ms-conductordesign");
     const dbStandardEl = container.querySelector("#ms-standard");
     const btnReset = container.querySelector("#btn-query-reset");
-    const hintEmpty = container.querySelector("#query-empty");
+    const queryCount = container.querySelector("#query-count");
     const tableBody = container.querySelector("#main-data-table-query-body tbody");
     const bodyWrapper = container.querySelector("#query-table-body-wrapper");
     const headerWrapper = container.querySelector("#query-table-header-wrapper");
@@ -109,7 +109,7 @@ export function renderQueryPage(container) {
           ? chooseLabel
           : selectedArr.length <= 3
             ? selectedArr.join(", ")
-            : i18n.getMessage("version_display", { version: selectedArr.length }) || `${selectedArr.length}`;
+            : String(selectedArr.length);
       rootEl.innerHTML = `
         <button type="button" class="multi-select-toggle">${summary}</button>
         <div class="multi-select-panel">
@@ -191,7 +191,7 @@ export function renderQueryPage(container) {
         });
         tableBody.appendChild(tr);
       });
-      hintEmpty.style.display = ids.length === 0 ? "" : "none";
+      queryCount.textContent = i18n.getMessage("query_result_count", { count: tableBody.rows.length });
       requestAnimationFrame(() => {
         tableBody.style.opacity = "1";
         adjustHeaderPadding();

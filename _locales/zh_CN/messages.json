@@ -1,4 +1,7 @@
 {
+  "query_result_count": {
+    "message": "{count} 条结果"
+  },
   "extName": {
     "message": "线束直径计算工具",
     "description": "扩展名称"
@@ -415,10 +418,6 @@
     "message": "最终直径 (mm)",
     "description": "最终直径列标题"
   },
-  "history_message_no_records": {
-    "message": "暂无历史记录",
-    "description": "无历史记录提示"
-  },
   "history_message_load_error": {
     "message": "加载历史记录出错",
     "description": "加载错误提示"
@@ -498,10 +497,6 @@
   "config_standard_wires_table_loading": {
     "message": "正在加载配置...",
     "description": "加载配置时的提示"
-  },
-  "config_standard_wires_table_no_data": {
-    "message": "暂无配置数据",
-    "description": "无配置数据时的提示"
   },
   "config_standard_wires_table_delete_row": {
     "message": "删除此行",
@@ -879,10 +874,6 @@
   "query_header_value": {
     "message": "数值",
     "description": "结果表数值列"
-  },
-  "query_empty_hint": {
-    "message": "没有匹配的记录，请调整筛选条件。",
-    "description": "空结果提示"
   },
   "query_multi_hint": {
     "message": "存在多条匹配记录，已取第一条；可继续细化筛选。",

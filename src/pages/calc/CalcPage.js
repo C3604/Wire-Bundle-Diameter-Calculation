@@ -124,8 +124,8 @@ export function renderCalcPage(container) {
                   <span id="wire-standard-loading" class="u-hidden query-status" data-i18n="common_loading">加载中...</span>
                 </div>
                 <div class="actions-right">
-                  <button class="calc-table-btn" id="add-row-1" data-i18n-title="calc_group_standard_wire_button_add_tooltip" title="增加一行标准导线输入"><span class="emoji">✨</span><span class="text" data-i18n="common_add">增加</span></button>
-                  <button class="calc-table-btn" id="reset-table-1" data-i18n-title="calc_group_standard_wire_button_reset_tooltip" title="重置标准导线表格内容为默认值"><span class="emoji">🔄</span><span class="text" data-i18n="common_reset">重置</span></button>
+                  <button class="calc-table-btn icon-action" id="add-row-1" data-i18n-title="calc_group_standard_wire_button_add_tooltip" title="增加一行标准导线输入"><span class="add-row-icon" aria-hidden="true"></span></button>
+                  <button class="calc-table-btn icon-action" id="reset-table-1" data-i18n-title="calc_group_standard_wire_button_reset_tooltip" title="重置标准导线表格内容为默认值"><span class="reset-icon" aria-hidden="true"></span></button>
                 </div>
               </div>
             </div>
@@ -156,8 +156,8 @@ export function renderCalcPage(container) {
             <div class="group-title">
               <div class="title-container"><span class="emoji">🔗</span><span data-i18n="calc_group_special_wire_title">特殊导线</span></div>
               <div class="group-actions">
-                <button class="calc-table-btn" id="add-row-2" data-i18n-title="calc_group_special_wire_button_add_tooltip" title="增加一行特殊导线输入"><span class="emoji">✨</span><span class="text" data-i18n="common_add">增加</span></button>
-                <button class="calc-table-btn" id="reset-table-2" data-i18n-title="calc_group_special_wire_button_reset_tooltip" title="重置特殊导线表格内容为默认值"><span class="emoji">🔄</span><span class="text" data-i18n="common_reset">重置</span></button>
+                <button class="calc-table-btn icon-action" id="add-row-2" data-i18n-title="calc_group_special_wire_button_add_tooltip" title="增加一行特殊导线输入"><span class="add-row-icon" aria-hidden="true"></span></button>
+                <button class="calc-table-btn icon-action" id="reset-table-2" data-i18n-title="calc_group_special_wire_button_reset_tooltip" title="重置特殊导线表格内容为默认值"><span class="reset-icon" aria-hidden="true"></span></button>
               </div>
             </div>
             <div class="calc-table-content" id="table-content-2">
@@ -185,8 +185,8 @@ export function renderCalcPage(container) {
             <div class="group-title">
               <div class="title-container"><span class="emoji">🛡️</span><span data-i18n="calc_group_wrap_title">包裹物</span></div>
               <div class="group-actions">
-                <button class="calc-table-btn" id="add-row-3" data-i18n-title="calc_group_wrap_button_add_tooltip" title="增加一层包裹物"><span class="emoji">✨</span><span class="text" data-i18n="common_add">增加</span></button>
-                <button class="calc-table-btn" id="reset-table-3" data-i18n-title="calc_group_wrap_button_reset_tooltip" title="重置包裹物表格内容为默认值"><span class="emoji">🔄</span><span class="text" data-i18n="common_reset">重置</span></button>
+                <button class="calc-table-btn icon-action" id="add-row-3" data-i18n-title="calc_group_wrap_button_add_tooltip" title="增加一层包裹物"><span class="add-row-icon" aria-hidden="true"></span></button>
+                <button class="calc-table-btn icon-action" id="reset-table-3" data-i18n-title="calc_group_wrap_button_reset_tooltip" title="重置包裹物表格内容为默认值"><span class="reset-icon" aria-hidden="true"></span></button>
               </div>
             </div>
             <div class="calc-table-content" id="table-content-3">
@@ -213,7 +213,7 @@ export function renderCalcPage(container) {
             <div class="group-title">
               <div class="title-container"><span class="emoji">📐</span><span data-i18n="calc_group_tolerance_title">制造公差</span></div>
               <div class="group-actions">
-                <button class="calc-table-btn" id="reset-tolerance" data-i18n-title="calc_group_tolerance_button_reset_tooltip" title="重置制造公差为默认值 (110%)"><span class="emoji">🔄</span><span class="text" data-i18n="calc_group_tolerance_button_reset">重置</span></button>
+                <button class="calc-table-btn icon-action" id="reset-tolerance" data-i18n-title="calc_group_tolerance_button_reset_tooltip" title="重置制造公差为默认值 (110%)"><span class="reset-icon" aria-hidden="true"></span></button>
               </div>
             </div>
             <div class="drag-area-content">
@@ -228,9 +228,9 @@ export function renderCalcPage(container) {
         <!-- 分割线 -->
         <div class="calc-divider"></div>
         <!-- 右侧结果与图表区 -->
-        <div class="layout-right">
+        <div class="layout-right calc-result-pane">
           <!-- 截面模拟区 -->
-          <div class="group-simulation chart-container-wrapper">
+          <div class="group-simulation chart-container-wrapper" id="simulation-section" hidden>
             <div class="group-title chart-area-title">
               <div class="title-container"><span class="emoji">🖼️</span><span data-i18n="calc_group_simulation_title">截面模拟</span></div>
             </div>
@@ -255,10 +255,6 @@ export function renderCalcPage(container) {
                     <div><span data-i18n="calc_group_stats_wrap_count">总包裹物层数：</span><span id="total-wrap-count" class="input-summary-value">0</span></div>
                     <div><span data-i18n="calc_group_stats_wrap_thickness">总包裹物厚度：</span><span id="total-wrap-thick" class="input-summary-value">0</span></div>
                   </div>
-                </div>
-                <!-- 直径计算详情区 -->
-                <div class="group-result section-title detail-separator-top">
-                <!-- <div class="title-container"><span class="emoji">📈</span><span data-i18n="calc_group_result_title">直径计算详情</span></div>-->
                 </div>
                 <table class="simulation-results-table result-details-card">
                   <thead>
@@ -291,9 +287,9 @@ export function renderCalcPage(container) {
             </div>
           </div>
           <!-- 计算结果区 -->
-          <div class="group-result chart-container-wrapper">
+          <div class="group-result chart-container-wrapper" id="results-chart-section" hidden>
             <div class="group-title chart-area-title"><div class="title-container"><span class="emoji">📊</span><span data-i18n="calc_results_chart_title">计算结果</span></div></div>
-            <div class="results-chart-area is-empty" id="results-history-chart-container">
+            <div class="results-chart-area" id="results-history-chart-container">
               <canvas id="results-history-chart"></canvas>
             </div>
           </div>
@@ -593,29 +589,10 @@ export function renderCalcPage(container) {
     const resetBtn1 = calcLayoutEl.querySelector("#reset-table-1");
     const standardSelectEl = calcLayoutEl.querySelector("#wire-standard-select");
     const standardLoadingEl = calcLayoutEl.querySelector("#wire-standard-loading");
-    const resultsChartArea = calcLayoutEl.querySelector("#results-history-chart-container");
     const highlightedAvgEl = calcLayoutEl.querySelector("#highlighted-avg-diameter");
     const resultStatusPanel = calcLayoutEl.querySelector("#result-status-panel");
-    const localizedUiText = {
-      emptyChart:
-        i18n.currentLanguage === "en"
-          ? "Run a calculation to view the result distribution."
-          : "完成一次计算后，这里会显示结果分布。",
-      loadingChart:
-        i18n.currentLanguage === "en"
-          ? "Generating result chart..."
-          : "正在生成结果图表...",
-    };
-
-    function setResultsChartState(state) {
-      if (!resultsChartArea) return;
-      resultsChartArea.classList.toggle("is-empty", state === "empty");
-      resultsChartArea.classList.toggle("is-loading", state === "loading");
-      resultsChartArea.dataset.emptyText = localizedUiText.emptyChart;
-      resultsChartArea.dataset.loadingText = localizedUiText.loadingChart;
-    }
-
-    setResultsChartState("empty");
+    const simulationSection = calcLayoutEl.querySelector("#simulation-section");
+    const resultsChartSection = calcLayoutEl.querySelector("#results-chart-section");
     let standardRows = [
       { gauge: "0.35", type: "", od: "", qty: "0" },
       { gauge: "0.5", type: "", od: "", qty: "0" },
@@ -1365,7 +1342,8 @@ export function renderCalcPage(container) {
       lastSimulationCircles = null; // 重置最后一次模拟数据
       currentDiameterColorMap = []; // 清除颜色映射
       renderLegend([]); // 清空图例显示
-      setResultsChartState("empty");
+      simulationSection.hidden = true;
+      resultsChartSection.hidden = true;
       // 清理时禁用并隐藏导出按钮
       if (exportBtn) {
         exportBtn.style.display = "none";
@@ -1434,7 +1412,6 @@ export function renderCalcPage(container) {
 
         // 清除旧结果和画布/图表
         clearSimulationResults();
-        setResultsChartState("loading");
         calcLayoutEl.querySelector("#min-wire").textContent = "计算中";
         calcLayoutEl.querySelector("#max-wire").textContent = "计算中";
         calcLayoutEl.querySelector("#avg-wire").textContent = "计算中";
@@ -1706,6 +1683,7 @@ export function renderCalcPage(container) {
                 );
               }
 
+              simulationSection.hidden = false;
               // 绘制模拟截面图
               const canvasEl = calcLayoutEl.querySelector("#simulation-canvas");
               const ctx = canvasEl ? canvasEl.getContext("2d") : null;
@@ -1715,7 +1693,8 @@ export function renderCalcPage(container) {
                 });
               }
 
-              // 渲染历史结果图表
+              // 显示图表容器后再测量画布尺寸。
+              resultsChartSection.hidden = false;
               simulationHistoryChartInstance = renderSimulationHistoryChart(
                 "results-history-chart",
                 simulationDiameters, // 传递原始模拟直径用于图表
@@ -1723,7 +1702,6 @@ export function renderCalcPage(container) {
               );
 
               renderLegend(currentDiameterColorMap); // 渲染图例
-              setResultsChartState("ready");
               // 生成有效结果后，显示并启用导出按钮
               if (exportBtn) {
                 exportBtn.style.display = ""; // 恢复默认显示

@@ -1,4 +1,7 @@
 {
+  "query_result_count": {
+    "message": "Results: {count}"
+  },
   "extName": {
     "message": "Wire Bundle Diameter Calculator",
     "description": "Extension name"
@@ -383,10 +386,6 @@
     "message": "Final Dia. (mm)",
     "description": "Final diameter column header"
   },
-  "history_message_no_records": {
-    "message": "No history records",
-    "description": "No history records message"
-  },
   "history_message_load_error": {
     "message": "Error loading history records",
     "description": "Load error message"
@@ -466,10 +465,6 @@
   "config_standard_wires_table_loading": {
     "message": "Loading configuration...",
     "description": "Loading configuration message"
-  },
-  "config_standard_wires_table_no_data": {
-    "message": "No configuration data",
-    "description": "No configuration data message"
   },
   "config_standard_wires_table_delete_row": {
     "message": "Delete this row",
@@ -879,10 +874,6 @@
   "query_header_value": {
     "message": "Value",
     "description": "Results table value column"
-  },
-  "query_empty_hint": {
-    "message": "No matching records. Please adjust filters.",
-    "description": "Empty result hint"
   },
   "query_multi_hint": {
     "message": "Multiple matches. Using the first; refine filters to narrow down.",
