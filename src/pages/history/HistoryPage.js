@@ -17,10 +17,19 @@ function normalizeHistoryEntry(entry) {
   };
 }
 
+// 历史记录可能来自旧版标准体系（如已移除的查询页），其 standard 值没有对应的语言键。
+// i18n.getMessage 在缺键时会原样返回键名，因此必须校验，避免界面和 CSV 直接显示 "calc_wire_standard_*"。
+function getStandardLabel(standard) {
+  if (!standard) return "";
+  const key = "calc_wire_standard_" + standard;
+  const label = i18n.getMessage(key);
+  return label && label !== key ? label : "";
+}
+
 function formatWireSeries(wire) {
-  const series = getWireTypeLabel(wire.type);
-  const standard = wire.standard && i18n.getMessage("calc_wire_standard_" + wire.standard);
-  return standard ? standard + " / " + series : series;
+  return [getStandardLabel(wire.standard), getWireTypeLabel(wire.type)]
+    .filter(Boolean)
+    .join(" / ");
 }
 
 function formatHistorySummary(entry) {

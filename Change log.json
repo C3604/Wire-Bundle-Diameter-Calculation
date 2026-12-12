@@ -3,10 +3,12 @@
     {
       "version": "1.0.4.17",
       "changes": [
-        "更新中英文帮助与更新日志，补齐计算、导出预览和帮助控件的双语文案。"
+        "更新中英文帮助与更新日志，补齐计算、导出预览和帮助控件的双语文案。",
+        "修复旧版历史记录中标准名无法翻译时直接显示内部键名的问题。"
       ],
       "changesEn": [
-        "Updated bilingual help and release notes, and localized calculation, export preview and help controls."
+        "Updated bilingual help and release notes, and localized calculation, export preview and help controls.",
+        "Fixed legacy history records showing internal translation keys when a standard name could not be resolved."
       ]
     },
     {
