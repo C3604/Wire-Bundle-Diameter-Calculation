@@ -1,8 +1,21 @@
 import i18n from "../../i18n/index.js";
+import { isSupportedWireDiameter } from "../../utils/mathUtils.js";
 
 // —— 数量上限（防止 UI 粘贴/DevTools/localStorage 恢复绕过 maxLength=4 造成冻结） ——
 export const MAX_QTY_PER_ROW = 10000;
 export const MAX_TOTAL_WIRES = 50000;
+
+export function parseWholeNumber(value) {
+  const text = String(value ?? "").trim();
+  return /^\d+$/.test(text) ? Number(text) : NaN;
+}
+
+export function parseDimension(value) {
+  const text = String(value ?? "").trim().replace(",", ".");
+  if (!/^\+?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(text)) return NaN;
+  const dimension = Number(text);
+  return Number.isFinite(dimension) ? dimension : NaN;
+}
 
 /**
  * 统一的输入收集与校验流程，返回标准化状态与警告信息。
@@ -10,7 +23,7 @@ export const MAX_TOTAL_WIRES = 50000;
  *
  * @param {Object} params
  * @param {Array} params.standardRows - 标准导线行 [{ gauge, type, od, qty }, ...]
- * @param {Array} params.specialRows - 特殊导线行 [{ od, qty }, ...]
+ * @param {Array} params.specialRows - 自定义线径行 [{ od, qty }, ...]
  * @param {Array} params.wrapRows - 包裹行 [{ thick }, ...]
  * @param {string|number} params.toleranceValue - 容差值（100-200）
  * @param {string|number} params.scoreValue - 模拟次数（1-100）
@@ -18,6 +31,7 @@ export const MAX_TOTAL_WIRES = 50000;
  */
 export function collectAndValidateInputs({
   standardRows,
+  highSpeedRows,
   specialRows,
   wrapRows,
   toleranceValue,
@@ -29,15 +43,24 @@ export function collectAndValidateInputs({
   // 校验失败立即返回，不将超限行按 qty 展开推入数组，避免内存暴涨/UI 冻结。
   const wireRadii = [];
   let limitError = null;
+  let totalWrappingThickness = 0;
 
   function processRows(rows, kindMsgKey, kindFallback) {
     if (limitError) return;
     const list = rows || [];
     for (let idx = 0; idx < list.length; idx++) {
       const row = list[idx];
-      const qty = parseInt(String(row.qty).trim(), 10);
-      const od = parseFloat(String(row.od).replace(",", "."));
-      if (isNaN(qty) || qty <= 0 || isNaN(od) || od <= 0) continue;
+      if (String(row.qty ?? "").trim() === "") continue;
+      const qty = parseWholeNumber(row.qty);
+      if (qty === 0) continue;
+      const od = parseDimension(row.od);
+      if (Number.isNaN(qty) || !isSupportedWireDiameter(od)) {
+        limitError = i18n.getMessage("calc_message_invalid_wire_row", {
+          kind: i18n.getMessage(kindMsgKey),
+          row: String(idx + 1),
+        });
+        return;
+      }
 
       // 单行上限
       if (qty > MAX_QTY_PER_ROW) {
@@ -70,7 +93,22 @@ export function collectAndValidateInputs({
     }
   }
   processRows(standardRows, "calc_qty_kind_standard", "标准导线");
-  processRows(specialRows, "calc_qty_kind_special", "特殊导线");
+  processRows(highSpeedRows, "calc_high_speed_title", "高速导线");
+  processRows(specialRows, "calc_qty_kind_special", "自定义线径");
+
+  if (!limitError) {
+    for (const [index, row] of (wrapRows || []).entries()) {
+      if (String(row.thick ?? "").trim() === "") continue;
+      const thick = parseDimension(row.thick);
+      totalWrappingThickness += thick;
+      if (!Number.isFinite(4 * totalWrappingThickness)) {
+        limitError = i18n.getMessage("calc_message_invalid_wrap_row", {
+          row: String(index + 1),
+        });
+        break;
+      }
+    }
+  }
 
   if (limitError) {
     warnings.push(limitError);
@@ -96,15 +134,8 @@ export function collectAndValidateInputs({
     };
   }
 
-  // 包裹层总厚度（只统计正数）
-  let totalWrappingThickness = 0;
-  (wrapRows || []).forEach((row) => {
-    const thick = parseFloat(String(row.thick).replace(",", "."));
-    if (!isNaN(thick) && thick > 0) totalWrappingThickness += thick;
-  });
-
   // 容差（100-200）
-    let toleranceVal = parseInt(String(toleranceValue).trim(), 10);
+    const toleranceVal = parseWholeNumber(toleranceValue);
   let toleranceFactor;
     if (isNaN(toleranceVal) || toleranceVal < 100 || toleranceVal > 200) {
       warnings.push(
@@ -120,10 +151,11 @@ export function collectAndValidateInputs({
         warnings,
       };
     }
-  toleranceFactor = toleranceVal / 100;
+  const useWireDiameter = wireRadii.length === 1 && totalWrappingThickness === 0;
+  toleranceFactor = useWireDiameter ? 1 : toleranceVal / 100;
 
   // 计算次数（1-100）
-    let scoreVal = parseInt(String(scoreValue).trim(), 10);
+    const scoreVal = parseWholeNumber(scoreValue);
   let numSimulations;
     if (isNaN(scoreVal) || scoreVal < 1 || scoreVal > 100) {
       warnings.push(

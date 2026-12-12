@@ -12,8 +12,14 @@ pnpm-debug.log*
 
 # 操作系统与桌面
 Thumbs.db
+ehthumbs.db
 .DS_Store
 desktop.ini
+
+# 补丁/编辑器残留
+*.rej
+*.swp
+*.swo
 
 # IDE/编辑器
 .vscode/
@@ -26,6 +32,9 @@ desktop.ini
 node_modules/
 .cache/
 .eslintcache
+
+# 本地 AI 工作区数据（含会话记忆，不入库）
+.workbuddy-ai/
 
 # 构建/测试产物
 dist/
@@ -44,3 +53,8 @@ logs/
 release/
 *.crx
 *.xpi
+
+# 压缩包（发布包统一放 release/，其余位置不入库）
+*.zip
+*.tar.gz
+*.7z

@@ -7,21 +7,28 @@ import {
 } from "./calc/CalcPage.js";
 import { renderHistoryPage } from "./history/HistoryPage.js";
 import { renderConfigPage } from "./config/ConfigPage.js";
-import { renderQueryPage } from "./query/QueryPage.js";
 import i18n from "../i18n/index.js";
-import { bindOverlayClose } from "../utils/domUtils.js";
+import { bindOverlayClose, rememberPopupSize } from "../utils/domUtils.js";
 import { showToast } from "../components/feedback.js";
 import globalKeyManager from "./common/globalKeyManager.js";
 
 // 侧边栏收缩/展开逻辑
 
 document.addEventListener("DOMContentLoaded", async function () {
+  rememberPopupSize("mainWindowId", "mainWindowBounds");
   // 初始化i18n
   try {
     await i18n.init();
   } catch (error) {
     console.error("Failed to initialize i18n:", error);
   }
+
+  for (const key of Object.keys(localStorage)) {
+    if (key.startsWith("mspec_cache_v2:") || key === "audit-multi-match") {
+      localStorage.removeItem(key);
+    }
+  }
+  sessionStorage.removeItem("wireStandard:selected");
 
   const mainContainer = document.querySelector(".main-container");
   const sidebar = document.getElementById("sidebar");
@@ -35,7 +42,6 @@ document.addEventListener("DOMContentLoaded", async function () {
   const btnConfig = document.getElementById("btn-config");
   const btnHelp = document.getElementById("btn-help");
   const btnLanguage = document.getElementById("btn-language");
-  const btnQuery = document.getElementById("btn-query");
 
   let currentPageId = null; // 用于追踪当前活动页面
 
@@ -204,15 +210,12 @@ document.addEventListener("DOMContentLoaded", async function () {
       renderHistoryPage(mainContent);
     } else if (pageId === "config") {
       renderConfigPage(mainContent);
-    } else if (pageId === "query") {
-      renderQueryPage(mainContent);
     }
   }
 
   if (btnCalc) btnCalc.onclick = () => showPage("calc");
   if (btnHistory) btnHistory.onclick = () => showPage("history");
   if (btnConfig) btnConfig.onclick = () => showPage("config");
-  if (btnQuery) btnQuery.onclick = () => showPage("query");
 
   // 语言切换按钮事件
   if (btnLanguage) {
@@ -257,8 +260,8 @@ document.addEventListener("DOMContentLoaded", async function () {
       const baseH = Math.max(400, Math.floor(availH * 0.8));
       const width = bounds.width || baseW;
       const height = bounds.height || baseH;
-      const left = bounds.left || Math.floor((availW - width) / 2);
-      const top = bounds.top || Math.floor((availH - height) / 2);
+      const left = bounds.left ?? Math.floor((availW - width) / 2);
+      const top = bounds.top ?? Math.floor((availH - height) / 2);
 
       if (isExtensionEnv) {
         chrome.windows.create(
@@ -375,42 +378,11 @@ document.addEventListener("DOMContentLoaded", async function () {
     return 0;
   }
 
-  /**
-   * Fetches and parses CHANGELOG.md
-   * @returns {Promise<{versions: Array<{version: string, changes: string[]}>}>}
-   */
   async function fetchAndParseChangelog() {
-    const changelogURL = chrome.runtime.getURL("CHANGELOG.md");
-    const response = await fetch(changelogURL);
-    if (!response.ok) {
-      throw new Error(`Failed to fetch CHANGELOG.md: ${response.status}`);
-    }
-    const text = await response.text();
-    const versions = [];
-    
-    // Split by version headers (## 版本)
-    // Example: ## 版本 1.0.3.2 (当前版本)
-    const sections = text.split(/^##\s+版本\s+/m).slice(1); // slice(1) to skip preamble
-    
-    for (const section of sections) {
-      const lines = section.trim().split('\n');
-      // First line contains version number, e.g. "1.0.3.2 (当前版本)"
-      const versionMatch = lines[0].match(/^([0-9.]+)/);
-      if (versionMatch) {
-        const version = versionMatch[1];
-        const changes = [];
-        // Subsequent lines starting with "- " are changes
-        for (let i = 1; i < lines.length; i++) {
-          const line = lines[i].trim();
-          if (line.startsWith('- ')) {
-            changes.push(line.substring(2));
-          }
-        }
-        versions.push({ version, changes });
-      }
-    }
-    
-    return { versions };
+    const url = new URL("../../Change log.json", import.meta.url);
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`Could not load changelog: ${response.status}`);
+    return response.json();
   }
 
   async function displayAppVersion() {
@@ -458,24 +430,44 @@ document.addEventListener("DOMContentLoaded", async function () {
   }
 
   async function showChangelogModal() {
+    if (document.getElementById("changelog-modal-overlay")) return;
     try {
       const changelogData = await fetchAndParseChangelog();
 
+      if (document.getElementById("changelog-modal-overlay")) return;
+      const origin = document.getElementById("version-display");
       const modalOverlay = document.createElement("div");
       modalOverlay.id = "changelog-modal-overlay";
       modalOverlay.className = "changelog-modal-overlay";
 
       const modalContent = document.createElement("div");
       modalContent.className = "changelog-modal-content";
+      modalContent.tabIndex = 0;
+      modalContent.setAttribute("role", "dialog");
+      modalContent.setAttribute("aria-modal", "true");
+      modalContent.setAttribute("aria-labelledby", "changelog-modal-title");
 
       const closeButton = document.createElement("button");
       closeButton.className = "changelog-modal-close";
       closeButton.innerHTML = "&times;";
-      closeButton.onclick = () => {
+      closeButton.setAttribute("aria-label", i18n.getMessage("feedback_close"));
+      const close = () => {
         modalOverlay.remove();
+        origin.focus();
       };
+      closeButton.onclick = close;
+      modalOverlay.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          close();
+        } else if (event.key === "Tab") {
+          event.preventDefault();
+          (document.activeElement === closeButton ? modalContent : closeButton).focus();
+        }
+      });
 
       const modalTitle = document.createElement("h2");
+      modalTitle.id = "changelog-modal-title";
       modalTitle.textContent = i18n.getMessage("changelog_title");
 
       const changelogList = document.createElement("div");
@@ -486,11 +478,12 @@ document.addEventListener("DOMContentLoaded", async function () {
         versionDiv.className = "changelog-version-entry";
 
         const versionTitle = document.createElement("h3");
-        versionTitle.textContent = `版本 ${versionEntry.version}`;
+        versionTitle.textContent = i18n.getMessage("version_display", { version: versionEntry.version });
         versionDiv.appendChild(versionTitle);
 
         const changesList = document.createElement("ul");
-        versionEntry.changes.forEach((change) => {
+        const changes = i18n.getCurrentLanguage() === "en" ? versionEntry.changesEn : versionEntry.changes;
+        changes.forEach((change) => {
           const listItem = document.createElement("li");
           listItem.textContent = change;
           changesList.appendChild(listItem);
@@ -507,13 +500,12 @@ document.addEventListener("DOMContentLoaded", async function () {
 
       requestAnimationFrame(() => {
         modalOverlay.classList.add("visible");
+        closeButton.focus();
       });
 
-      bindOverlayClose(modalOverlay, () => {
-        modalOverlay.remove();
-      });
+      bindOverlayClose(modalOverlay, close);
     } catch (error) {
-      console.error("无法加载或解析 CHANGELOG.md:", error);
+      console.error("无法加载或解析 Change log.json:", error);
       showToast(i18n.getMessage("changelog_load_error") || "无法加载更新日志。", "error");
     }
   }

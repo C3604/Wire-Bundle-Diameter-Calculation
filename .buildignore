@@ -1,0 +1,22 @@
+# Rules are matched against release-relative file paths.
+*.tmp
+*.log
+*.cache
+*.bak
+*~
+*.zip
+*.crx
+*.xpi
+*.pem
+*.code-workspace
+*.env
+*.env.*
+*/.envrc
+*/.git/*
+*/.vscode/*
+*/.idea/*
+*/node_modules/*
+*/tests/*
+*Thumbs.db
+*.DS_Store
+*desktop.ini

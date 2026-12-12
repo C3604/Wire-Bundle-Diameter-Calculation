@@ -5,6 +5,7 @@ import {
   distance,
   fastCheckCollision,
   fRand,
+  isSupportedWireDiameter,
 } from "../utils/mathUtils.js";
 
 // 约定：所有模拟参数通过函数显式传入（params），不从顶层导入。
@@ -255,6 +256,7 @@ export function runPackingSimulation(circles, params) {
   let containerAdjustLocal = CONTAINER_ADJUST_FACTOR;
   const convergenceSeries = [];
   const innerExitReasons = [];
+  let gridData = buildSpatialGrid(circles);
 
   while (
     avgPenetration > CONVERGENCE_THRESHOLD &&
@@ -271,8 +273,8 @@ export function runPackingSimulation(circles, params) {
     circles[0].r = circles[1].r * SNG_R2_TO_R1; // 外层容器半径随内层容器半径调整
 
     for (let i = 0; i < MAX_ITERATIONS_PACKSTEP; i++) {
-      const gridData = buildSpatialGrid(circles);
       packStep(circles, accelerationLocal, PI, WEIGHT_FACTOR, gridData);
+      gridData = buildSpatialGrid(circles);
       lastAvgPenetration = avgPenetration;
       avgPenetration = calculateContactNorm(circles, gridData);
 
@@ -326,13 +328,27 @@ export function runSingleSimulation(wireRadii, params) {
   // 使用当前参数进行模拟（显式传入）
   const { PI, SNG_R2_TO_R1 } = params;
 
-  // --- 输入验证和过滤 ---
-  const validRadii = wireRadii
-    .map((r) => parseFloat(r)) // 转换为数字
-    .filter((r) => !isNaN(r) && r > 0); // 过滤掉NaN和非正数
-
+  const validRadii = wireRadii.map(Number);
   const nWires = validRadii.length;
-  if (nWires === 0) return { finalCircles: [], containerRadius: 0 };
+  if (!nWires || validRadii.some((r) => !isSupportedWireDiameter(r * 2))) {
+    return { finalCircles: [], containerRadius: 0, converged: false, iterations: 0 };
+  }
+
+  // One or two circles have an exact minimum enclosing circle.
+  if (nWires <= 2) {
+    const [first, second = 0] = validRadii;
+    const containerRadius = first + second;
+    return {
+      finalCircles: [
+        { r: containerRadius * SNG_R2_TO_R1, x: 0, y: 0, isContainer: true },
+        { r: containerRadius, x: 0, y: 0, isInnerContainer: true },
+        ...validRadii.map((r, i) => ({ r, x: i === 0 ? -second : first, y: 0, id: "wire_" + i })),
+      ],
+      containerRadius,
+      converged: true,
+      iterations: 0,
+    };
+  }
 
   // --- 初始容器半径估算 (采用 ref/simulation.js 的健壮算法) ---
   let totalArea = 0;
@@ -378,12 +394,32 @@ export function runSingleSimulation(wireRadii, params) {
 
   // 运行模拟并返回结果
   const result = runPackingSimulation(circles, params);
-  return {
-    finalCircles: result.finalCircles,
-    containerRadius: result.containerRadius,
-    converged: result.converged,
-    iterations: result.iterations,
-  };
+  if (!result.converged) return result;
+
+  // Convergence allows small penetrations. Expand center distances before measuring the actual enclosure.
+  const { grid, cellSize } = buildSpatialGrid(circles);
+  let scale = 1;
+  for (let i = 2; i < circles.length; i++) {
+    const a = circles[i];
+    for (const j of getNeighborIndices(circles, i, grid, cellSize)) {
+      const b = circles[j];
+      scale = Math.max(scale, (a.r + b.r) / Math.hypot(a.x - b.x, a.y - b.y));
+    }
+  }
+  if (!Number.isFinite(scale)) return { ...result, converged: false };
+  if (scale > 1) scale *= 1 + 4 * Number.EPSILON;
+
+  let containerRadius = 0;
+  for (let i = 2; i < circles.length; i++) {
+    const circle = circles[i];
+    circle.x *= scale;
+    circle.y *= scale;
+    containerRadius = Math.max(containerRadius, Math.hypot(circle.x, circle.y) + circle.r);
+  }
+  if (!Number.isFinite(containerRadius)) return { ...result, converged: false };
+  circles[0].r = containerRadius * SNG_R2_TO_R1;
+  circles[1].r = containerRadius;
+  return { ...result, containerRadius };
 }
 
 // --- 邻域加速（网格）辅助函数 ---

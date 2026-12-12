@@ -1,9 +1,46 @@
+import highSpeedCatalog from "../../storage/Database/highSpeedWireCatalog.js";
 import i18n from "../../i18n/index.js";
 import { showToast, showConfirm } from "../../components/feedback.js";
 import { getJSON, remove } from "../../services/storage.js";
 import { getWireTypeLabel } from "../../utils/wireTypes.js";
 
-// 使用统一的 wireTypes 工具集中化本地化逻辑
+const highSpeedNames = new Map(highSpeedCatalog.map((wire) => [wire.model, wire.name]));
+
+function normalizeHistoryEntry(entry) {
+  const specialWires = entry.specialWires || [];
+  return {
+    ...entry,
+    standardWires: entry.standardWires || [],
+    highSpeedWires: [...(entry.highSpeedWires || []), ...specialWires.filter((wire) => wire.model)],
+    specialWires: specialWires.filter((wire) => !wire.model),
+    wraps: entry.wraps || [],
+  };
+}
+
+function formatWireSeries(wire) {
+  const series = getWireTypeLabel(wire.type);
+  const standard = wire.standard && i18n.getMessage("calc_wire_standard_" + wire.standard);
+  return standard ? standard + " / " + series : series;
+}
+
+function formatHistorySummary(entry) {
+  const date = new Date(entry.timestamp ?? NaN);
+  const diameter = (value, legacy) => Number.isFinite(value)
+    ? value.toFixed(3)
+    : typeof legacy === "string" ? legacy.replace(/\s*mm\s*$/i, "") : "";
+  return {
+    time: Number.isFinite(date.getTime())
+      ? date.toLocaleString(i18n.getCurrentLanguage().replace("_", "-"))
+      : entry.calculationTime ?? "",
+    tolerance: entry.tolerance != null ? `${entry.tolerance}%` : "",
+    diameters: [
+      diameter(entry.theoretical?.max, entry.maxTheoreticalDiameter),
+      diameter(entry.theoretical?.min, entry.minTheoreticalDiameter),
+      diameter(entry.theoretical?.avg, entry.avgTheoreticalDiameter),
+      diameter(entry.final?.avg, entry.avgFinalDiameter),
+    ],
+  };
+}
 
 /**
  * 渲染“历史”页面并填充历史记录表与交互。
@@ -29,7 +66,8 @@ export function renderHistoryPage(container) {
                     <th data-i18n="history_table_header_index">序号</th>
                     <th data-i18n="history_table_header_time">时间</th>
                     <th data-i18n="history_table_header_standard_wires">标准导线</th>
-                    <th data-i18n="history_table_header_special_wires">特殊导线</th>
+                    <th data-i18n="history_table_header_high_speed_wires">高速导线</th>
+                    <th data-i18n="history_table_header_special_wires">自定义线径</th>
                     <th data-i18n="history_table_header_wrapping">包裹</th>
                     <th data-i18n="history_table_header_tolerance">公差</th>
                     <th data-i18n="history_table_header_max_theoretical">理论最大直径</th>
@@ -61,7 +99,7 @@ export function renderHistoryPage(container) {
   function loadAndRenderHistory() {
     if (historyTableBody) {
       try {
-        const history = getJSON("calculationHistory", []);
+        const history = getJSON("calculationHistory", []).map(normalizeHistoryEntry);
         historyTableBody.innerHTML = "";
         clearHistoryBtn.disabled = exportCsvBtn.disabled = history.length === 0;
         if (history.length > 0) {
@@ -75,42 +113,22 @@ export function renderHistoryPage(container) {
               const formatWiresLines = (wires) =>
                 wires.map((w) =>
                   w.gauge
-                    ? `${w.gauge},${getWireTypeLabel(w.type)},${w.qty}`
-                    : `${w.od},${w.qty}`,
+                    ? `${w.gauge},${formatWireSeries(w)},${w.qty}`
+                    : [highSpeedNames.get(w.model) ?? w.model, w.type, w.od, w.qty].filter((value) => value != null).join(","),
                 );
               const formatWrapsLines = (wraps) => wraps.map((w) => `${w.thick}`);
 
-              // 安全构造每个单元格，避免在 innerHTML 中插入未转义的用户数据
-              const tryStripMm = (s) =>
-                typeof s === "string" ? s.replace(" mm", "") : "";
-              const fmtNum = (n) =>
-                typeof n === "number" && isFinite(n) ? n.toFixed(3) : "";
-              const timeStr = entry.timestamp
-                ? new Date(entry.timestamp).toLocaleString()
-                : entry.calculationTime || "";
+              const summary = formatHistorySummary(entry);
               const cells = [
-                String(history.length - index),
-                timeStr,
-                "__STANDARD_WIRES__",
-                "__SPECIAL_WIRES__",
-                "__WRAPS__",
-                entry.tolerance != null ? `${entry.tolerance}%` : "",
-                entry.theoretical
-                  ? fmtNum(entry.theoretical.max)
-                  : tryStripMm(entry.maxTheoreticalDiameter),
-                entry.theoretical
-                  ? fmtNum(entry.theoretical.min)
-                  : tryStripMm(entry.minTheoreticalDiameter),
-                entry.theoretical
-                  ? fmtNum(entry.theoretical.avg)
-                  : tryStripMm(entry.avgTheoreticalDiameter),
-                entry.final ? fmtNum(entry.final.avg) : tryStripMm(entry.avgFinalDiameter),
+                String(history.length - index), summary.time,
+                "", "", "", "", summary.tolerance, ...summary.diameters,
               ];
 
               cells.forEach((value, cellIdx) => {
                 const td = document.createElement("td");
-                if (cellIdx === 2) {
-                  const lines = formatWiresLines(entry.standardWires);
+                if (cellIdx >= 2 && cellIdx <= 4) {
+                  const wires = [entry.standardWires, entry.highSpeedWires, entry.specialWires][cellIdx - 2];
+                  const lines = formatWiresLines(wires);
                   if (lines.length === 0) {
                     td.textContent = i18n.getMessage("history_text_none") || "无";
                   } else {
@@ -119,17 +137,7 @@ export function renderHistoryPage(container) {
                       if (i !== lines.length - 1) td.appendChild(document.createElement("br"));
                     });
                   }
-                } else if (cellIdx === 3) {
-                  const lines = formatWiresLines(entry.specialWires);
-                  if (lines.length === 0) {
-                    td.textContent = i18n.getMessage("history_text_none") || "无";
-                  } else {
-                    lines.forEach((line, i) => {
-                      td.appendChild(document.createTextNode(line));
-                      if (i !== lines.length - 1) td.appendChild(document.createElement("br"));
-                    });
-                  }
-                } else if (cellIdx === 4) {
+                } else if (cellIdx === 5) {
                   const lines = formatWrapsLines(entry.wraps);
                   if (lines.length === 0) {
                     td.textContent = i18n.getMessage("history_text_none") || "无";
@@ -154,7 +162,7 @@ export function renderHistoryPage(container) {
         historyTableBody.innerHTML = "";
         const trErr = document.createElement("tr");
         const tdErr = document.createElement("td");
-        tdErr.colSpan = 10;
+        tdErr.colSpan = 11;
         tdErr.style.textAlign = "center";
         tdErr.style.padding = "20px";
         tdErr.setAttribute("role", "alert");
@@ -184,7 +192,7 @@ export function renderHistoryPage(container) {
       const ok = await showConfirm(i18n.getMessage("history_confirm_clear"));
       if (ok) {
         try {
-          remove("calculationHistory");
+          if (!remove("calculationHistory")) throw new Error("Could not clear history");
           loadAndRenderHistory();
           showToast(i18n.getMessage("history_message_cleared"), "success");
         } catch (e) {
@@ -198,7 +206,7 @@ export function renderHistoryPage(container) {
   if (exportCsvBtn) {
     exportCsvBtn.onclick = () => {
       try {
-        const history = getJSON("calculationHistory", []);
+        const history = getJSON("calculationHistory", []).map(normalizeHistoryEntry);
         if (history.length === 0) {
           showToast(i18n.getMessage("history_message_no_records_to_export"), "warning");
           return;
@@ -209,6 +217,7 @@ export function renderHistoryPage(container) {
           i18n.getMessage("history_csv_header_index"),
           i18n.getMessage("history_csv_header_time"),
           i18n.getMessage("history_csv_header_standard_wires"),
+          i18n.getMessage("history_csv_header_high_speed_wires"),
           i18n.getMessage("history_csv_header_special_wires"),
           i18n.getMessage("history_csv_header_wrapping"),
           i18n.getMessage("history_csv_header_tolerance"),
@@ -223,12 +232,12 @@ export function renderHistoryPage(container) {
           wires
             .map((w) =>
               w.gauge
-                ? `${w.gauge},${getWireTypeLabel(w.type)},${w.qty}`
-                : `${w.od},${w.qty}`,
+                ? `${w.gauge},${formatWireSeries(w)},${w.qty}`
+                : [highSpeedNames.get(w.model) ?? w.model, w.type, w.od, w.qty].filter((value) => value != null).join(","),
             )
-            .join("; ") || "无";
+            .join("; ") || i18n.getMessage("history_text_none");
         const formatWrapsForCSV = (wraps) =>
-          wraps.map((w) => `厚度:${w.thick}`).join("; ") || "无";
+          wraps.map((w) => w.thick).join("; ") || i18n.getMessage("history_text_none");
 
         // 构建CSV内容
         let csvContent = headers.join(",") + "\r\n"; // 添加表头并换行
@@ -237,22 +246,21 @@ export function renderHistoryPage(container) {
           .slice()
           .reverse()
           .forEach((entry, index) => {
+            const summary = formatHistorySummary(entry);
             const row = [
               history.length - index, // 序号
-              new Date(entry.timestamp).toLocaleString(),
+              summary.time,
               formatWiresForCSV(entry.standardWires),
+              formatWiresForCSV(entry.highSpeedWires),
               formatWiresForCSV(entry.specialWires),
               formatWrapsForCSV(entry.wraps),
-              `${entry.tolerance}%`,
-              (entry.theoretical && entry.theoretical.max != null) ? entry.theoretical.max.toFixed(3) : "",
-              (entry.theoretical && entry.theoretical.min != null) ? entry.theoretical.min.toFixed(3) : "",
-              (entry.theoretical && entry.theoretical.avg != null) ? entry.theoretical.avg.toFixed(3) : "",
-              (entry.final && entry.final.avg != null) ? entry.final.avg.toFixed(3) : "",
+              summary.tolerance,
+              ...summary.diameters,
             ];
             // 规范CSV字段转义：若包含逗号、分号、换行或引号，则用双引号包裹并将内部引号翻倍
             const escapeCsvField = (v) => {
               const s = String(v);
-              if (/[",\n;]/.test(s)) {
+              if (/[",\r\n;]/.test(s)) {
                 return `"${s.replace(/"/g, '""')}"`;
               }
               return s;
@@ -276,7 +284,7 @@ export function renderHistoryPage(container) {
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
-          URL.revokeObjectURL(url);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
         } else {
           showToast(i18n.getMessage("history_message_download_not_supported"), "warning");
         }

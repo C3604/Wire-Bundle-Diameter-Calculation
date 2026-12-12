@@ -8,18 +8,11 @@ const globalKeyManager = (function () {
 
   function shouldIgnoreEventTarget(target) {
     if (!target) return false;
-    const tag = (target.tagName || "").toUpperCase();
-    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return true;
-    try {
-      const editable = target.closest && target.closest("input, select, textarea");
-      return !!editable;
-    } catch (_) {
-      return false;
-    }
+    return Boolean(target.closest?.("input, select, textarea, button, a[href], [contenteditable], [role=dialog]"));
   }
 
   function onKeydown(event) {
-    if (event.key !== "Enter") return;
+    if (event.defaultPrevented || event.key !== "Enter") return;
     if (shouldIgnoreEventTarget(event.target)) return;
     const handler = handlers.get(currentPageId);
     if (typeof handler === "function") {

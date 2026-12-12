@@ -1,9 +1,195 @@
 {
   "versions": [
     {
+      "version": "1.0.4.17",
+      "changes": [
+        "更新中英文帮助与更新日志，补齐计算、导出预览和帮助控件的双语文案。"
+      ],
+      "changesEn": [
+        "Updated bilingual help and release notes, and localized calculation, export preview and help controls."
+      ]
+    },
+    {
+      "version": "1.0.4.16",
+      "changes": [
+        "修正两根导线的计算结果，仅统计有效的收敛样本；配置导入统一校验并保存导线与模拟参数；修复配置编辑、历史导出、窗口记忆和英文界面。"
+      ],
+      "changesEn": [
+        "Corrected two-wire calculations and excluded unconverged samples. Configuration import now validates and saves wires and parameters. Fixed configuration editing, history export, window persistence and the English interface."
+      ]
+    },
+    {
+      "version": "1.0.4.15",
+      "changes": [
+        "配置页自定义标准导线简化为线规和线径，计算页选择自定义线规后自动匹配线径。"
+      ],
+      "changesEn": [
+        "Simplified custom standard wires to gauge and diameter. Selecting a custom gauge fills in its diameter."
+      ]
+    },
+    {
+      "version": "1.0.4.14",
+      "changes": [
+        "首次打开、单项重置和全部重置统一使用预设导线、RTK-031、自定义线径及包裹物参数。"
+      ],
+      "changesEn": [
+        "Unified the preset wires, RTK-031, custom diameters and wrapping used at startup and when resetting."
+      ]
+    },
+    {
+      "version": "1.0.4.13",
+      "changes": [
+        "特殊导线更名为自定义线径；历史记录和导出新增高速导线列，截面图例显示高速导线简名。"
+      ],
+      "changesEn": [
+        "Renamed special wires to Custom Diameters. Added high-speed wire columns to history and CSV, and short model names to the cross-section legend."
+      ]
+    },
+    {
+      "version": "1.0.4.12",
+      "changes": [
+        "计算页输入框和选择框按内容限制最大宽度，数量、尺寸与导线选项保持紧凑。"
+      ],
+      "changesEn": [
+        "Kept calculation inputs and selectors compact by limiting widths to fit their contents."
+      ]
+    },
+    {
+      "version": "1.0.4.11",
+      "changes": [
+        "高速导线采用简洁型号名称，重名规格保留必要的线规或温度信息，悬停可查看完整型号。"
+      ],
+      "changesEn": [
+        "Shortened high-speed model names. Similar variants retain gauge or temperature details, and hovering shows the full model."
+      ]
+    },
+    {
+      "version": "1.0.4.10",
+      "changes": [
+        "高速导线与已有模块统一表格、序号、只读字段和按钮样式，对齐外径、数量和删除列。"
+      ],
+      "changesEn": [
+        "Aligned the high-speed wire table, fields, row actions and columns with the other wire groups."
+      ]
+    },
+    {
+      "version": "1.0.4.9",
+      "changes": [
+        "计算页新增高速导线，选型号后自动填入类型与标称外径，填写数量即可参与计算。"
+      ],
+      "changesEn": [
+        "Added high-speed wires. Selecting a model fills in its type and nominal outside diameter."
+      ]
+    },
+    {
+      "version": "1.0.4.8",
+      "changes": [
+        "新增标准导线时，自动带入上一行的线规和系列。"
+      ],
+      "changesEn": [
+        "A new standard wire row inherits the gauge and series from the preceding row."
+      ]
+    },
+    {
+      "version": "1.0.4.7",
+      "changes": [
+        "线规和系列支持任选一项先选，另一项自动筛选，配对后自动填入外径。"
+      ],
+      "changesEn": [
+        "Select either the gauge or series first. The other list filters automatically, and a matching pair fills in the outside diameter."
+      ]
+    },
+    {
+      "version": "1.0.4.6",
+      "changes": [
+        "标准导线先选线规，再从匹配的系列中选择，外径随选择自动填入。"
+      ],
+      "changesEn": [
+        "Select a gauge and a matching series to fill in its outside diameter."
+      ]
+    },
+    {
+      "version": "1.0.4.5",
+      "changes": [
+        "标准导线按德标、美标、日标选择，先选系列再选线规，自动带出外径。",
+        "移除独立查询页面。"
+      ],
+      "changesEn": [
+        "Added German, US and Japanese standard selection and automatic outside diameters.",
+        "Removed the separate lookup page."
+      ]
+    },
+    {
+      "version": "1.0.4.4",
+      "changes": [
+        "标准导线新增 RG-174LL、DACAR-462、RTK-031、RTK-044、RG-58 和 RG-58 LL。"
+      ],
+      "changesEn": [
+        "Added RG-174LL, DACAR-462, RTK-031, RTK-044, RG-58 and RG-58 LL."
+      ]
+    },
+    {
+      "version": "1.0.4.3",
+      "changes": [
+        "计算前检查导线数量、外径、包裹厚度和公差，避免错误输入被截断后参与计算。"
+      ],
+      "changesEn": [
+        "Validated wire quantities, outside diameters, wrapping thickness and tolerance before calculation."
+      ]
+    },
+    {
+      "version": "1.0.4.2",
+      "changes": [
+        "计算结果区移除收敛诊断和参数建议。"
+      ],
+      "changesEn": [
+        "Removed convergence diagnostics and parameter suggestions from the result panel."
+      ]
+    },
+    {
+      "version": "1.0.4.1",
+      "changes": [
+        "单根导线无包裹时，计算结果直接显示导线自身外径。"
+      ],
+      "changesEn": [
+        "A single unwrapped wire uses its own outside diameter."
+      ]
+    },
+    {
+      "version": "1.0.4.0",
+      "changes": [
+        "窄窗口下，导航按钮完整显示，配置区改为上下排列。",
+        "历史和查询表格可以横向滚动，表头随数据一起移动。",
+        "窄窗口下，帮助目录默认收起，选择章节后自动关闭。"
+      ],
+      "changesEn": [
+        "Kept navigation visible and stacked the settings panels in narrow windows.",
+        "Made history and lookup tables horizontally scrollable with their headers.",
+        "Collapsed the help contents by default in narrow windows and closed it when selecting a section."
+      ]
+    },
+    {
+      "version": "1.0.3.9",
+      "changes": [
+        "减少重复边框和阴影，给表格和输入区留出更多空间。",
+        "主界面、帮助页和图表统一配色，数字改用等宽字体。"
+      ],
+      "changesEn": [
+        "Reduced repeated borders and shadows to give tables and inputs more space.",
+        "Unified colors across the interface, help and charts, and used tabular numbers."
+      ]
+    },
+    {
       "version": "1.0.3.8",
       "changes": [
-        "精简计算、配置、历史和查询界面，按需显示图表和参数说明。"
+        "计算页用图标新增和重置，计算后才显示截面和图表。",
+        "参数说明点开帮助图标查看，查询结果数直接显示在工具栏。",
+        "历史为空时，导出和清除按钮停用。"
+      ],
+      "changesEn": [
+        "Added icon buttons for adding and resetting inputs. Results appear after calculation.",
+        "Moved parameter descriptions to help icons and showed the lookup result count in the toolbar.",
+        "Disabled history export and clear when history is empty."
       ]
     }
   ]

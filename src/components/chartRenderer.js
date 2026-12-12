@@ -61,6 +61,9 @@ export function renderSimulationHistoryChart(
 
   try {
     const ChartCtor = getChartOrThrow();
+    const theme = getComputedStyle(chartCanvas);
+    const numericFont = { family: theme.getPropertyValue("--font-numeric").trim() };
+    const tickStyle = { font: numericFont, color: theme.getPropertyValue("--color-text-muted").trim() };
     const newChartInstance = new ChartCtor(chartCtx, {
       type: "line",
       data: {
@@ -69,7 +72,7 @@ export function renderSimulationHistoryChart(
           {
             label: "模拟直径 (mm)",
             data: diameters,
-            borderColor: "rgb(75, 192, 192)",
+            borderColor: theme.getPropertyValue("--color-primary").trim(),
             fill: false,
           },
         ],
@@ -77,7 +80,8 @@ export function renderSimulationHistoryChart(
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        scales: { y: { beginAtZero: false } },
+        scales: { x: { ticks: tickStyle }, y: { ticks: tickStyle, beginAtZero: false } },
+        plugins: { tooltip: { titleFont: numericFont, bodyFont: numericFont } },
       },
     });
     return newChartInstance;

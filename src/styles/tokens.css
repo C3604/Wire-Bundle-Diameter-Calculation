@@ -1,0 +1,44 @@
+:root {
+  --color-bg: #F8F9FA;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F8F9FA;
+  --color-primary: #2456a8;
+  --color-primary-soft: #EBF4FF;
+  --color-primary-border: #B3D1F2;
+  --color-text: #343A40;
+  --color-text-muted: #575e68;
+  --color-border: #E0E0E0;
+  --color-border-soft: #EAECEF;
+  --color-success: #2ECC71;
+  --color-warning: #F39C12;
+  --color-danger: #E74C3C;
+  --color-danger-soft: #FFF1F0;
+  --color-info: var(--color-primary);
+
+  --color-primary-hover: #1d468a;
+  --font-numeric: "Cascadia Mono", Consolas, ui-monospace, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.14);
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+
+  --transition-fast: 150ms ease;
+  --transition-normal: 220ms ease;
+}

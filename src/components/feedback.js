@@ -1,12 +1,14 @@
 // Lightweight feedback utilities: Toast and Confirm Modal
 // Self-contained styles are injected on first use.
 
+import i18n from "../i18n/index.js";
+
 let stylesInjected = false;
 const TOAST_META = {
-  info: { icon: "ℹ️", title: "提示" },
-  success: { icon: "✅", title: "成功" },
-  warning: { icon: "⚠️", title: "注意" },
-  error: { icon: "⛔", title: "错误" },
+  info: { icon: "ℹ️" },
+  success: { icon: "✅" },
+  warning: { icon: "⚠️" },
+  error: { icon: "⛔" },
 };
 
 function ensureStyles() {
@@ -44,10 +46,11 @@ export function showToast(message, type = 'info', options = {}) {
   el.innerHTML = `
     <span class="app-toast-icon" aria-hidden="true">${meta.icon}</span>
     <div class="app-toast-body">
-      <span class="app-toast-title">${meta.title}</span>
+      <span class="app-toast-title"></span>
       <div class="app-toast-message"></div>
     </div>
   `;
+  el.querySelector('.app-toast-title').textContent = i18n.getMessage('feedback_' + (Object.hasOwn(TOAST_META, type) ? type : 'info'));
   el.querySelector('.app-toast-message').textContent = message;
   stack.appendChild(el);
   const timer = setTimeout(() => {
@@ -80,10 +83,15 @@ function ensureModal() {
 
 export function showConfirm(message, opts = {}) {
   ensureStyles();
-  const { okText = '确定', cancelText = '取消', title = '确认操作' } = opts;
+  const {
+    okText = i18n.getMessage('feedback_confirm_ok'),
+    cancelText = i18n.getMessage('feedback_confirm_cancel'),
+    title = i18n.getMessage('feedback_confirm_title'),
+  } = opts;
   const backdrop = ensureModal();
   backdrop.querySelector('#app-confirm-title').textContent = title;
   backdrop.querySelector('#app-confirm-message').textContent = message;
+  const origin = document.activeElement;
   backdrop.classList.add('is-open');
   return new Promise((resolve) => {
     const ok = backdrop.querySelector('#app-btn-ok');
@@ -93,6 +101,7 @@ export function showConfirm(message, opts = {}) {
       backdrop.classList.remove('is-open');
       ok.onclick = cancel.onclick = backdrop.onclick = null;
       document.removeEventListener('keydown', handleKeydown);
+      origin?.focus();
     };
     const handleKeydown = (event) => {
       if (event.key === 'Escape') {

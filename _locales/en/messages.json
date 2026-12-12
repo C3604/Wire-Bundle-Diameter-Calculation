@@ -1,6 +1,32 @@
 {
-  "query_result_count": {
-    "message": "Results: {count}"
+  "config_wire_diameter": { "message": "Diameter (mm)" },
+  "history_table_header_high_speed_wires": { "message": "High-Speed Wires" },
+  "history_csv_header_high_speed_wires": { "message": "High-Speed Wires" },
+  "calc_high_speed_title": { "message": "High-Speed Wires" },
+  "calc_high_speed_model": { "message": "Model" },
+  "calc_high_speed_type": { "message": "Type" },
+  "calc_high_speed_add": { "message": "Add high-speed wire" },
+  "calc_high_speed_reset": { "message": "Reset high-speed wires" },
+  "calc_wire_series": {
+    "message": "Series"
+  },
+  "calc_wire_standard_DE": {
+    "message": "German"
+  },
+  "calc_wire_standard_US": {
+    "message": "US"
+  },
+  "calc_wire_standard_JP": {
+    "message": "Japanese"
+  },
+  "calc_wire_standard_custom": {
+    "message": "Custom"
+  },
+  "calc_wire_standard_reselect": {
+    "message": "Reselect the gauge and series for rows with a quantity."
+  },
+  "calc_wire_legacy_draft_moved": {
+    "message": "Draft wires from the old catalog moved to Custom Diameters. Check their diameters."
   },
   "extName": {
     "message": "Wire Bundle Diameter Calculator",
@@ -37,10 +63,6 @@
   "sidebar_button_config": {
     "message": "Settings",
     "description": "Settings button text"
-  },
-  "sidebar_button_query": {
-    "message": "Query",
-    "description": "Query button text"
   },
   "sidebar_button_help": {
     "message": "Help",
@@ -83,12 +105,8 @@
     "description": "Label for standard selection dropdown"
   },
   "wire_standard_load_failed": {
-    "message": "Failed to load standard, fallback to default",
+    "message": "Could not load the wire catalog. Reopen the calculation page.",
     "description": "Standard loading failure message"
-  },
-  "wire_standard_switch_failed": {
-    "message": "Failed to switch standard, fallback to default",
-    "description": "Standard switch failure message"
   },
   "calc_group_standard_wire_button_add": {
     "message": "Add",
@@ -123,16 +141,16 @@
     "description": "Delete column header"
   },
   "calc_group_special_wire_title": {
-    "message": "Special Wires",
-    "description": "Special wires section title"
+    "message": "Custom Diameters",
+    "description": "Custom Diameters section title"
   },
   "calc_group_special_wire_button_add": {
     "message": "Add",
-    "description": "Add special wire button"
+    "description": "Add custom diameter button"
   },
   "calc_group_special_wire_button_reset": {
     "message": "Reset",
-    "description": "Reset special wires button"
+    "description": "Reset Custom Diameters button"
   },
   "calc_group_special_wire_table_header_index": {
     "message": "No.",
@@ -231,7 +249,7 @@
     "description": "Calculation results title"
   },
   "calc_result_diameter": {
-    "message": "Bundle Diameter: {diameter} mm",
+    "message": "Bundle Diameter",
     "description": "Bundle diameter display"
   },
   "calc_result_area": {
@@ -282,6 +300,18 @@
     "message": "Export failed, please retry",
     "description": "Export failure toast"
   },
+  "calc_message_invalid_wire_row": {
+    "message": "{kind}, row {row}: Enter a whole-number quantity and an outside diameter between 1e-8 and 1e12 mm."
+  },
+  "calc_message_invalid_wrap_row": {
+    "message": "Wrap layer {row}: Enter a valid non-negative thickness."
+  },
+  "calc_message_invalid_tolerance": {
+    "message": "Enter a whole-number tolerance from 100 to 200."
+  },
+  "calc_message_invalid_score": {
+    "message": "Simulation count must be a whole number from 1 to 100."
+  },
   "calc_message_no_valid_wires": {
     "message": "Please enter at least one wire with valid quantity and diameter for calculation.",
     "description": "No valid wire input error message"
@@ -311,8 +341,8 @@
     "description": "Kind label for standard wire in qty validation messages"
   },
   "calc_qty_kind_special": {
-    "message": "Special wire",
-    "description": "Kind label for special wire in qty validation messages"
+    "message": "Custom diameter",
+    "description": "Kind label for custom diameter in qty validation messages"
   },
   "calc_message_qty_row_exceeded": {
     "message": "{kind} row {row} quantity {qty} exceeds per-row limit {max}.",
@@ -323,7 +353,7 @@
     "description": "Total wires exceeded; uses {key} syntax"
   },
   "calc_message_simulation_not_converged": {
-    "message": "Some simulations did not fully converge. Consider increasing count or adjusting parameters.",
+    "message": "Unconverged runs were excluded. Try adjusting the simulation parameters.",
     "description": "Simulation not converged warning"
   },
   "history_text_none": {
@@ -359,8 +389,8 @@
     "description": "Standard wires column header"
   },
   "history_table_header_special_wires": {
-    "message": "Spl. Wires",
-    "description": "Special wires column header"
+    "message": "Custom Diameters",
+    "description": "Custom Diameters column header"
   },
   "history_table_header_wrapping": {
     "message": "Wrapping",
@@ -443,20 +473,8 @@
     "description": "Table number column"
   },
   "config_standard_wires_table_header_gauge": {
-    "message": "Gauge (mm²)",
+    "message": "Gauge",
     "description": "Table gauge column"
-  },
-  "config_standard_wires_table_header_thin": {
-    "message": "Thin",
-    "description": "Table Thin column"
-  },
-  "config_standard_wires_table_header_thick": {
-    "message": "Thick",
-    "description": "Table Thick column"
-  },
-  "config_standard_wires_table_header_ultra_thin": {
-    "message": "UltraThin",
-    "description": "Table UltraThin column"
   },
   "config_standard_wires_table_header_operations": {
     "message": "Operations",
@@ -671,19 +689,15 @@
     "description": "Error message when saving the wire configuration fails."
   },
   "config_standard_wires_message_invalid_od_error": {
-    "message": "Error: Row {index} (Gauge {gauge}) has an invalid or negative OD value for {type}.",
+    "message": "Row {index} ({gauge}) requires a gauge and an outside diameter between 1e-8 and 1e12 mm.",
     "description": "Error message for an invalid OD value in the custom wires table."
-  },
-  "config_standard_wires_message_missing_required_od": {
-    "message": "Notice: Row {index} (Gauge {gauge}) has no OD values entered; it will be ignored on save.",
-    "description": "Prompt requiring at least one OD value."
   },
   "config_standard_wires_message_row_ignored": {
     "message": "Notice: Row {index} was ignored due to missing required fields.",
     "description": "Prompt when ignoring a row with missing required fields."
   },
   "config_import_invalid_format": {
-    "message": "Invalid configuration file format.",
+    "message": "Check the wire rows and simulation parameter ranges in the configuration file.",
     "description": "Error message for invalid configuration file format during import"
   },
   "config_import_success": {
@@ -711,8 +725,8 @@
     "description": "CSV header for standard wires column."
   },
   "history_csv_header_special_wires": {
-    "message": "Special Wires",
-    "description": "CSV header for special wires column."
+    "message": "Custom Diameters",
+    "description": "CSV header for Custom Diameters column."
   },
   "history_csv_header_wrapping": {
     "message": "Wrapping",
@@ -751,12 +765,12 @@
     "description": "Tooltip for the reset standard wires button"
   },
   "calc_group_special_wire_button_add_tooltip": {
-    "message": "Add a new row for special wire input",
-    "description": "Tooltip for the add special wire button"
+    "message": "Add a new row for custom diameter input",
+    "description": "Tooltip for the add custom diameter button"
   },
   "calc_group_special_wire_button_reset_tooltip": {
-    "message": "Reset the special wires table to default values",
-    "description": "Tooltip for the reset special wires button"
+    "message": "Reset the Custom Diameters table to default values",
+    "description": "Tooltip for the reset Custom Diameters button"
   },
   "calc_group_wrap_button_add_tooltip": {
     "message": "Add a new layer of wrapping",
@@ -806,18 +820,6 @@
     "message": "Enter gauge",
     "description": "Placeholder text for gauge input in configuration page"
   },
-  "config_input_placeholder_thin": {
-    "message": "Enter Thin value",
-    "description": "Placeholder text for Thin value input in configuration page"
-  },
-  "config_input_placeholder_thick": {
-    "message": "Enter Thick value",
-    "description": "Placeholder text for Thick value input in configuration page"
-  },
-  "config_input_placeholder_ultrathin": {
-    "message": "Enter UltraThin value",
-    "description": "Placeholder text for UltraThin value input in configuration page"
-  },
   "wire_type_thin": {
     "message": "Thin",
     "description": "Label for thin insulation type"
@@ -835,106 +837,6 @@
     "description": "Generic select placeholder text"
   }
   ,
-  "query_page_title": {
-    "message": "Wire Query",
-    "description": "Query page title"
-  },
-  "query_button_reset": {
-    "message": "Reset Filters",
-    "description": "Query page reset button"
-  },
-  "query_label_standard": {
-    "message": "Wire Standard",
-    "description": "Database standard select label"
-  },
-  "query_label_wiresize": {
-    "message": "Gauge",
-    "description": "WireSize label"
-  },
-  "query_label_wallthickness": {
-    "message": "WallThickness",
-    "description": "WallThickness label"
-  },
-  "query_label_wiretype": {
-    "message": "WireType",
-    "description": "WireType label"
-  },
-  "query_label_conductordesign": {
-    "message": "ConductorDesign",
-    "description": "ConductorDesign label"
-  },
-  "query_result_title": {
-    "message": "Results",
-    "description": "Query results title"
-  },
-  "query_header_param": {
-    "message": "Parameter",
-    "description": "Results table parameter column"
-  },
-  "query_header_value": {
-    "message": "Value",
-    "description": "Results table value column"
-  },
-  "query_multi_hint": {
-    "message": "Multiple matches. Using the first; refine filters to narrow down.",
-    "description": "Multiple results hint"
-  },
-  "query_load_error": {
-    "message": "Failed to load query data",
-    "description": "Query data load error"
-  },
-  "query_th_wiresize": {
-    "message": "Gauge(mm²)",
-    "description": "Result header WireSize"
-  },
-  "query_th_wallthickness": {
-    "message": "WallThickness",
-    "description": "Result header WallThickness"
-  },
-  "query_th_wiretype": {
-    "message": "WireType",
-    "description": "Result header WireType"
-  },
-  "query_th_conductordesign": {
-    "message": "ConductorDesign",
-    "description": "Result header ConductorDesign"
-  },
-  "query_th_strand_diameter": {
-    "message": "Strand Diameter(mm)",
-    "description": "Result header Strand Diameter"
-  },
-  "query_th_cable_od": {
-    "message": "Cable Outside Diameter(mm)",
-    "description": "Result header Cable OD"
-  },
-  "query_th_resistance_length": {
-    "message": "Resistance/Length(mΩ/m)",
-    "description": "Result header Resistance Length"
-  },
-  "query_th_mass_length": {
-    "message": "Mass/Length(g/m)",
-    "description": "Result header Mass Length"
-  },
-  "query_th_conductor_diameter": {
-    "message": "Conductor Diameter(mm)",
-    "description": "Result header Conductor Diameter"
-  },
-  "query_th_insulation_thickness": {
-    "message": "Insulation Thickness(mm)",
-    "description": "Result header Insulation Thickness"
-  },
-  "query_th_mass_per_length": {
-    "message": "Mass/Length(g/m)",
-    "description": "Result header Mass/Length"
-  },
-  "query_th_resistance_per_length": {
-    "message": "Resistance/Length(mΩ/m)",
-    "description": "Result header Resistance/Length"
-  },
-  "mspec_load_fallback": {
-    "message": "Data source load failed, using local cache",
-    "description": "Service fallback when remote mspec fails"
-  },
   "common_loading": {
     "message": "Loading...",
     "description": "Generic loading text for in-page indicators"
@@ -969,7 +871,7 @@
     "description": "Generic operations header"
   },
   "common_gauge": {
-    "message": "Gauge(mm²)",
+    "message": "Gauge",
     "description": "Generic gauge header"
   },
   "common_type": {
@@ -983,5 +885,16 @@
   "common_qty": {
     "message": "Quantity",
     "description": "Generic quantity header"
-  }
+  },
+  "feedback_info": {"message":"Info"},
+  "feedback_success": {"message":"Success"},
+  "feedback_warning": {"message":"Warning"},
+  "feedback_error": {"message":"Error"},
+  "feedback_confirm_ok": {"message":"Confirm"},
+  "feedback_confirm_cancel": {"message":"Cancel"},
+  "feedback_confirm_title": {"message":"Confirm action"},
+  "feedback_close": {"message":"Close"},
+  "changelog_load_error": {"message":"Could not load the changelog."},
+  "export_preview_close": {"message":"Close preview"},
+  "export_preview_alt": {"message":"Exported calculation results"}
 }

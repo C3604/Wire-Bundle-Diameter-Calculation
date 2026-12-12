@@ -51,11 +51,9 @@
 - 语言偏好优先级：`chrome.storage.local`（用户设置） → 浏览器语言推断 → 默认 `zh_CN`。
 - 资源加载回退：优先 `_locales/{lang}/messages.json`，在非扩展环境回退相对路径；加载失败降级到默认语言并记录日志。
 
-## 数据源与索引策略
-- 标准库以 Indexed JSON 组织，位于 `src\storage\Database\`，支持多源合并与索引检索。
-- 字段映射：线规→`WireSize`，壁厚→`WallThickness`，类型→`WireType`，导体设计→`ConductorDesign`，直径→`Specs["Cable Outside Diameter"]`。
-- 检索维度：`byWireSize`/`byWallThickness`/`byWireType`/`byConductorDesign` 等索引级联；详情参见 `src\storage\Database\mspec.README.md`。
-- 加载服务：`src\services\mspecService.js` 负责多源合并、索引重建与缓存 TTL（默认 24h），失败时回退并提示。
+## 导线目录
+- `src/storage/Database/WireCatalog.json` 按标准、系列和线规组织，线规使用原始 `size_code`。
+- 外径优先使用 `od_max_mm`，缺省时使用 `od_nom_mm`。相同标准、系列和线规取最大外径。
 
 ## 模拟参数策略
 - 参数以显式传参为准，避免隐式全局依赖；默认值由逻辑层与配置页负责读取/恢复（见 `src\logic\wireManager.js`、`src\pages\config\ConfigPage.js`）。

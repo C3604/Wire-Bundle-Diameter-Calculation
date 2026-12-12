@@ -1,6 +1,32 @@
 {
-  "query_result_count": {
-    "message": "{count} 条结果"
+  "config_wire_diameter": { "message": "线径 (mm)" },
+  "history_table_header_high_speed_wires": { "message": "高速导线" },
+  "history_csv_header_high_speed_wires": { "message": "高速导线" },
+  "calc_high_speed_title": { "message": "高速导线" },
+  "calc_high_speed_model": { "message": "型号" },
+  "calc_high_speed_type": { "message": "类型" },
+  "calc_high_speed_add": { "message": "新增高速导线" },
+  "calc_high_speed_reset": { "message": "重置高速导线" },
+  "calc_wire_series": {
+    "message": "系列"
+  },
+  "calc_wire_standard_DE": {
+    "message": "德标"
+  },
+  "calc_wire_standard_US": {
+    "message": "美标"
+  },
+  "calc_wire_standard_JP": {
+    "message": "日标"
+  },
+  "calc_wire_standard_custom": {
+    "message": "自定义"
+  },
+  "calc_wire_standard_reselect": {
+    "message": "请为已填写数量的导线重新选择线规和系列。"
+  },
+  "calc_wire_legacy_draft_moved": {
+    "message": "旧目录的草稿导线已转入自定义线径，请核对外径。"
   },
   "extName": {
     "message": "线束直径计算工具",
@@ -37,10 +63,6 @@
   "sidebar_button_config": {
     "message": "配置",
     "description": "配置按钮文本"
-  },
-  "sidebar_button_query": {
-    "message": "查询",
-    "description": "查询按钮文本"
   },
   "sidebar_button_help": {
     "message": "帮助",
@@ -83,12 +105,8 @@
     "description": "标准导线下拉选择标签"
   },
   "wire_standard_load_failed": {
-    "message": "标准加载失败，已回退默认",
+    "message": "导线目录加载失败，请重新打开计算页。",
     "description": "标准加载失败提示"
-  },
-  "wire_standard_switch_failed": {
-    "message": "标准切换失败，已回退默认",
-    "description": "标准切换失败提示"
   },
   "calc_group_standard_wire_button_add": {
     "message": "增加",
@@ -131,24 +149,24 @@
     "description": "删除列标题"
   },
   "calc_group_special_wire_title": {
-    "message": "特殊导线",
-    "description": "特殊导线区域标题"
+    "message": "自定义线径",
+    "description": "自定义线径区域标题"
   },
   "calc_group_special_wire_button_add": {
     "message": "增加",
-    "description": "增加特殊导线按钮"
+    "description": "增加自定义线径按钮"
   },
   "calc_group_special_wire_button_reset": {
     "message": "重置",
-    "description": "重置特殊导线按钮"
+    "description": "重置自定义线径按钮"
   },
   "calc_group_special_wire_button_add_tooltip": {
-    "message": "增加一行特殊导线输入",
-    "description": "增加特殊导线按钮的提示文本"
+    "message": "增加一行自定义线径输入",
+    "description": "增加自定义线径按钮的提示文本"
   },
   "calc_group_special_wire_button_reset_tooltip": {
-    "message": "重置特殊导线表格内容为默认值",
-    "description": "重置特殊导线按钮的提示文本"
+    "message": "重置自定义线径表格内容为默认值",
+    "description": "重置自定义线径按钮的提示文本"
   },
   "calc_group_special_wire_table_header_index": {
     "message": "序号",
@@ -263,7 +281,7 @@
     "description": "计算结果标题"
   },
   "calc_result_diameter": {
-    "message": "线束直径: {diameter} mm",
+    "message": "线束直径",
     "description": "线束直径显示"
   },
   "calc_result_area": {
@@ -314,6 +332,18 @@
     "message": "导出失败，请重试",
     "description": "导出失败提示"
   },
+  "calc_message_invalid_wire_row": {
+    "message": "{kind}第 {row} 行：请输入整数数量及 1e-8 至 1e12 mm 的外径。"
+  },
+  "calc_message_invalid_wrap_row": {
+    "message": "第 {row} 层包裹物：请输入有效的非负厚度。"
+  },
+  "calc_message_invalid_tolerance": {
+    "message": "请输入 100 至 200 之间的整数公差。"
+  },
+  "calc_message_invalid_score": {
+    "message": "模拟次数须为 1 至 100 之间的整数。"
+  },
   "calc_message_no_valid_wires": {
     "message": "请输入至少一个有效数量和直径的导线进行计算。",
     "description": "无有效导线输入错误提示"
@@ -343,8 +373,8 @@
     "description": "数量校验消息中的导线类型词——标准导线"
   },
   "calc_qty_kind_special": {
-    "message": "特殊导线",
-    "description": "数量校验消息中的导线类型词——特殊导线"
+    "message": "自定义线径",
+    "description": "数量校验消息中的导线类型词——自定义线径"
   },
   "calc_message_qty_row_exceeded": {
     "message": "{kind}第 {row} 行数量 {qty} 超过单行上限 {max}。",
@@ -355,7 +385,7 @@
     "description": "累计导线数量超上限提示；占位符使用 {key} 语法"
   },
   "calc_message_simulation_not_converged": {
-    "message": "部分模拟未完全收敛，建议提高次数或调整参数。",
+    "message": "未收敛的模拟已排除，可调整模拟参数后重试。",
     "description": "模拟未收敛提示"
   },
   "history_text_none": {
@@ -391,8 +421,8 @@
     "description": "标准导线列标题"
   },
   "history_table_header_special_wires": {
-    "message": "特殊导线",
-    "description": "特殊导线列标题"
+    "message": "自定义线径",
+    "description": "自定义线径列标题"
   },
   "history_table_header_wrapping": {
     "message": "包裹物",
@@ -475,20 +505,8 @@
     "description": "表格序号列"
   },
   "config_standard_wires_table_header_gauge": {
-    "message": "线规 (mm²)",
+    "message": "线规",
     "description": "表格线规列"
-  },
-  "config_standard_wires_table_header_thin": {
-    "message": "薄壁",
-    "description": "表格Thin列"
-  },
-  "config_standard_wires_table_header_thick": {
-    "message": "厚壁",
-    "description": "表格Thick列"
-  },
-  "config_standard_wires_table_header_ultra_thin": {
-    "message": "超薄壁",
-    "description": "表格UltraThin列"
   },
   "config_standard_wires_table_header_operations": {
     "message": "操作",
@@ -703,19 +721,15 @@
     "description": "保存导线配置失败时的错误信息。"
   },
   "config_standard_wires_message_invalid_od_error": {
-    "message": "错误：序号 {index} (线规 {gauge}) 的 {type} 外径值无效或为负数。",
+    "message": "第 {index} 行（{gauge}）须填写线规及 1e-8 至 1e12 mm 的外径。",
     "description": "自定义导线表格中存在无效OD值时的错误信息。"
-  },
-  "config_standard_wires_message_missing_required_od": {
-    "message": "提示：序号 {index} (线规 {gauge}) 未填写任何类型的直径值，已在保存时忽略。",
-    "description": "至少填写一个类型直径值的提示信息。"
   },
   "config_standard_wires_message_row_ignored": {
     "message": "提示：序号 {index} 的条目因必填项缺失已忽略。",
     "description": "保存时忽略缺失必填项条目的提示。"
   },
   "config_import_invalid_format": {
-    "message": "配置文件格式无效。",
+    "message": "请检查配置文件中的导线数据与模拟参数范围。",
     "description": "导入配置时格式无效的错误信息"
   },
   "config_import_success": {
@@ -743,8 +757,8 @@
     "description": "CSV文件中的标准导线列表头"
   },
   "history_csv_header_special_wires": {
-    "message": "特殊导线",
-    "description": "CSV文件中的特殊导线列表头"
+    "message": "自定义线径",
+    "description": "CSV文件中的自定义线径列表头"
   },
   "history_csv_header_wrapping": {
     "message": "包裹物",
@@ -790,18 +804,6 @@
     "message": "请输入线规",
     "description": "配置页面线规输入框"
   },
-  "config_input_placeholder_thin": {
-    "message": "请输入薄壁值",
-    "description": "配置页面Thin值输入框"
-  },
-  "config_input_placeholder_thick": {
-    "message": "请输入厚壁值",
-    "description": "配置页面Thick值输入框"
-  },
-  "config_input_placeholder_ultrathin": {
-    "message": "请输入超薄壁值",
-    "description": "配置页面UltraThin值输入框"
-  },
   "calc_input_tooltip_tolerance_range": {
     "message": "拖动调整制造公差百分比 (100%-200%)",
     "description": "制造公差范围滑块的提示文本"
@@ -835,106 +837,6 @@
     "description": "下拉框"
   }
   ,
-  "query_page_title": {
-    "message": "导线查询",
-    "description": "查询页面标题"
-  },
-  "query_button_reset": {
-    "message": "重置条件",
-    "description": "查询页重置按钮"
-  },
-  "query_label_standard": {
-    "message": "导线标准",
-    "description": "数据库标准选择标签"
-  },
-  "query_label_wiresize": {
-    "message": "线规",
-    "description": "WireSize标签"
-  },
-  "query_label_wallthickness": {
-    "message": "壁厚类型",
-    "description": "WallThickness标签"
-  },
-  "query_label_wiretype": {
-    "message": "导线型号",
-    "description": "WireType标签"
-  },
-  "query_label_conductordesign": {
-    "message": "结构代号",
-    "description": "ConductorDesign标签"
-  },
-  "query_result_title": {
-    "message": "查询结果",
-    "description": "查询结果标题"
-  },
-  "query_header_param": {
-    "message": "参数",
-    "description": "结果表参数列"
-  },
-  "query_header_value": {
-    "message": "数值",
-    "description": "结果表数值列"
-  },
-  "query_multi_hint": {
-    "message": "存在多条匹配记录，已取第一条；可继续细化筛选。",
-    "description": "多结果提示"
-  },
-  "query_load_error": {
-    "message": "查询数据加载失败",
-    "description": "查询数据加载错误"
-  },
-  "query_th_wiresize": {
-    "message": "线规(mm²)",
-    "description": "结果表头 WireSize"
-  },
-  "query_th_wallthickness": {
-    "message": "壁厚类型",
-    "description": "结果表头 WallThickness"
-  },
-  "query_th_wiretype": {
-    "message": "导线型号",
-    "description": "结果表头 WireType"
-  },
-  "query_th_conductordesign": {
-    "message": "结构代号",
-    "description": "结果表头 ConductorDesign"
-  },
-  "query_th_strand_diameter": {
-    "message": "单芯直径(mm)",
-    "description": "结果表头 Strand Diameter"
-  },
-  "query_th_cable_od": {
-    "message": "导线外径(mm)",
-    "description": "结果表头 Cable Outside Diameter"
-  },
-  "query_th_resistance_length": {
-    "message": "电阻率(mΩ/m)",
-    "description": "结果表头 Resistance Length"
-  },
-  "query_th_mass_length": {
-    "message": "重量率(g/m)",
-    "description": "结果表头 Mass Length"
-  },
-  "query_th_conductor_diameter": {
-    "message": "导体直径(mm)",
-    "description": "结果表头 Conductor Diameter"
-  },
-  "query_th_insulation_thickness": {
-    "message": "绝缘层厚度(mm)",
-    "description": "结果表头 Insulation Thickness"
-  },
-  "query_th_mass_per_length": {
-    "message": "重量率(g/m)",
-    "description": "结果表头 Mass/Length"
-  },
-  "query_th_resistance_per_length": {
-    "message": "电阻率(mΩ/m)",
-    "description": "结果表头 Resistance/Length"
-  },
-  "mspec_load_fallback": {
-    "message": "数据源加载失败，已使用本地缓存",
-    "description": "远程 mspec 加载失败时的服务端回退提示"
-  },
   "common_loading": {
     "message": "加载中...",
     "description": "通用加载提示文本"
@@ -969,7 +871,7 @@
     "description": "通用表格操作列"
   },
   "common_gauge": {
-    "message": "线规 (mm²)",
+    "message": "线规",
     "description": "通用线规列表头"
   },
   "common_type": {
@@ -983,5 +885,16 @@
   "common_qty": {
     "message": "数量",
     "description": "通用数量列表头"
-  }
+  },
+  "feedback_info": {"message":"提示"},
+  "feedback_success": {"message":"成功"},
+  "feedback_warning": {"message":"注意"},
+  "feedback_error": {"message":"错误"},
+  "feedback_confirm_ok": {"message":"确定"},
+  "feedback_confirm_cancel": {"message":"取消"},
+  "feedback_confirm_title": {"message":"确认操作"},
+  "feedback_close": {"message":"关闭"},
+  "changelog_load_error": {"message":"无法加载更新日志。"},
+  "export_preview_close": {"message":"关闭预览"},
+  "export_preview_alt": {"message":"导出的计算结果"}
 }

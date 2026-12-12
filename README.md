@@ -1,298 +1,116 @@
-# 线束直径计算工具 (Wire Bundle Diameter Calculator)
+# 线束直径计算工具 · Wire Bundle Diameter Calculator
 
-[![Edge Add-on](https://img.shields.io/badge/Edge%20Add--on-v1.0.3.5-blue)](https://microsoftedge.microsoft.com/addons/detail/%E7%BA%BF%E6%9D%9F%E7%9B%B4%E5%BE%84%E8%AE%A1%E7%AE%97%E5%B7%A5%E5%85%B7/dcinhgdofeolfogjefdocphbnmdicopj)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+用于估算线束外径的 Edge／Chrome 扩展，支持简体中文和英文。
 
-## 项目概述
+An Edge and Chrome extension for estimating wire bundle diameters, available in Simplified Chinese and English.
 
-线束直径计算工具是一款专业的浏览器扩展应用，基于二维圆形填充算法，帮助电气工程师快速准确地计算线束外径。通过模拟导线在截面上的最优排列，结合制造公差分析，为线束设计提供可靠的数据支持。
+**当前版本 / Version:** `1.0.4.17`（以 `manifest.json` 为准 / source of truth is `manifest.json`）· Manifest V3 · 仅依赖 `storage` 权限
 
-### 主要特点
-- 🎯 **专业计算**：基于蒙特卡洛模拟的精确算法
-- 📊 **可视化展示**：实时生成截面图和统计图表
-- 🌍 **国际化支持**：中英文双语界面
-- 💾 **数据持久化**：本地存储配置和历史记录
-- 📱 **响应式设计**：适配不同屏幕尺寸
+![界面截图 / Screenshot](docs/screenshots/screenshot-1280x800.png)
 
-## 环境要求
+## 功能 / Features
 
-### 系统要求
-- Windows 10 64位 21H2 或更高版本
-- macOS 10.14 或更高版本
-- Linux (Ubuntu 18.04+)
+- **标准导线**：按德标、美标、日标选择系列与线规，自动带出外径；支持保存自定义导线。
+- **高速导线**：内置高速线型号库，选型号后自动填入类型与标称外径。
+- **自定义线径**：直接输入任意外径与数量。
+- **截面模拟**：按包裹厚度与制造公差模拟排布，输出截面图、最小／最大／平均线径与趋势曲线。
+- **结果导出**：复制结果或下载为 PNG。
+- **历史记录**：可选保存计算记录，支持导出 CSV 与清空。
+- **配置与备份**：调整模拟参数、恢复默认、导入导出 JSON。
+- **双语界面**：简体中文／英文一键切换，帮助文档内置搜索。
 
-### 浏览器支持
-- Microsoft Edge (Chromium内核) 88+
-- Google Chrome 88+
-- 其他Chromium内核浏览器
+- **Standard wires**: pick series and gauge for German, US or Japanese standards, with OD filled in automatically. Custom wires can be saved.
+- **High-speed wires**: a built-in model library fills in type and nominal OD once a model is selected.
+- **Custom diameters**: enter any OD and quantity directly.
+- **Cross-section simulation**: simulates the packing with wrap thickness and tolerance, then reports the cross-section view, min/max/average diameters and a trend chart.
+- **Export**: copy the result or download it as a PNG.
+- **History**: optionally save calculations, export a CSV or clear the list.
+- **Settings and backup**: adjust simulation parameters, restore defaults, import and export JSON.
+- **Bilingual UI**: switch between Simplified Chinese and English, with a searchable built-in help page.
 
-### 硬件要求
-- 内存：至少 2GB RAM
-- 存储：至少 50MB 可用空间
+## 安装 / Install
 
-## 安装部署指南
+1. 从 [Releases](https://github.com/C3604/Wire-Bundle-Diameter-Calculation/releases) 下载发布 ZIP，或在本地运行 `build.bat` 生成。
+2. 解压后在 Edge 或 Chrome 打开扩展管理页，开启「开发者模式」。
+3. 选择「加载已解压的扩展程序」，选中包含 `manifest.json` 的目录。
+4. 点击工具栏中的扩展图标打开应用。
 
-### 方法一：应用商店安装 (推荐)
-1. 访问 [Microsoft Edge 应用商店](https://microsoftedge.microsoft.com/addons/detail/%E7%BA%BF%E6%9D%9F%E7%9B%B4%E5%BE%84%E8%AE%A1%E7%AE%97%E5%B7%A5%E5%85%B7/dcinhgdofeolfogjefdocphbnmdicopj)
-2. 点击"获取"按钮
-3. 确认安装权限
-4. 安装完成后，扩展图标将出现在浏览器工具栏
+1. Download a release ZIP from [Releases](https://github.com/C3604/Wire-Bundle-Diameter-Calculation/releases), or generate one locally with `build.bat`.
+2. Extract it, then open the Extensions page in Edge or Chrome and enable Developer Mode.
+3. Choose Load unpacked and select the folder containing `manifest.json`.
+4. Click the toolbar icon to open the app.
 
-### 方法二：开发者模式安装
-1. 下载项目源码到本地
-2. 打开浏览器扩展管理页面：
-   - Edge: 地址栏输入 `edge://extensions/`
-   - Chrome: 地址栏输入 `chrome://extensions/`
-3. 开启"开发者模式"
-4. 点击"加载已解压的扩展程序"
-5. 选择项目根目录（包含 `manifest.json` 文件）
-6. 扩展将自动加载并显示在工具栏
+## 使用 / Usage
 
-### 验证安装
-点击浏览器工具栏中的扩展图标，如果能正常打开主界面，说明安装成功。
+在计算页添加标准导线、高速导线或自定义线径，填写包裹厚度和制造公差，再计算截面与直径。结果可复制或下载为 PNG。配置页支持保存自定义导线、修改模拟参数、恢复默认以及导入导出 JSON。勾选保存历史后，可在历史页查看记录、导出 CSV 或清空历史。详细说明见扩展侧栏的帮助页面。
 
-## 开发规范
+Add standard wires, high-speed wires or custom diameters, set wrapping and tolerance, then calculate the diameter and cross-section. Copy the result image or download a PNG. In Settings, save custom wires, adjust simulation parameters, restore defaults or import and export JSON. Enable Save History to review calculations, export a CSV or clear history. Open Help in the extension sidebar for instructions.
 
-### 代码风格
-- **缩进**：使用 2 个空格
-- **引号**：JavaScript 使用单引号，HTML 使用双引号
-- **命名**：
-  - 文件名：小驼峰命名法（如 `wireManager.js`）
-  - CSS 类名：短横线分隔（如 `.layout-left`）
-  - 变量名：小驼峰命名法（如 `circleRadius`）
-  - 常量名：全大写+下划线（如 `MAX_SIMULATION_COUNT`）
+## 目录结构 / Project structure
 
-### 模块组织
-```
+```text
+manifest.json              扩展入口与权限配置
+popup.html                 主界面入口
 src/
-├── logic/          # 核心业务逻辑
-├── components/     # UI 组件
-├── pages/          # 页面容器
-├── services/       # 数据服务
-├── storage/        # 数据持久化
-├── utils/          # 工具函数
-├── i18n/           # 国际化
-└── styles/         # 样式文件
+  background/              Service Worker（创建并聚焦主窗口）
+  pages/                   计算 / 历史 / 配置 / 帮助页面
+  logic/                   模拟引擎、参数规格与导线管理
+  components/              图表、截面渲染与提示组件
+  services/                存储访问层
+  storage/Database/        导线目录（WireCatalog.json、highSpeedWireCatalog.js）
+  i18n/                    多语言运行时
+  styles/                  主题变量与样式
+  utils/                   通用工具函数
+  vendor/                  第三方库（Chart.js、html2canvas）
+_locales/                  中英文案（messages.json、help.json）
+icons/                     扩展图标与界面图标
+docs/screenshots/          商店素材与界面截图
+build.bat / build-core.ps1 Windows 打包脚本
 ```
 
-### 提交规范
-- 使用清晰的提交信息格式：`类型: 简短描述`
-- 常见类型：
-  - `feat:` 新功能
-  - `fix:` 修复bug
-  - `docs:` 文档更新
-  - `style:` 代码格式
-  - `refactor:` 重构
-  - `test:` 测试相关
-  - `chore:` 构建过程或辅助工具的变动
+## 本地开发与调试 / Development
 
-## 贡献指南
+无需构建工具或打包流程，直接加载源码调试：
 
-### 如何贡献
-1. Fork 项目到个人仓库
-2. 创建特性分支：`git checkout -b feature/新功能`
-3. 提交更改：`git commit -m 'feat: 添加新功能'`
-4. 推送分支：`git push origin feature/新功能`
-5. 创建 Pull Request
+1. 打开 `edge://extensions/` 或 `chrome://extensions/`，启用开发者模式。
+2. 选择「加载已解压的扩展程序」，指向仓库根目录（包含 `manifest.json`）。
+3. 修改代码后，在扩展管理页点击「刷新」重新加载。
 
-### 开发流程
-1. 克隆项目到本地
-2. 在浏览器中加载扩展（开发者模式）
-3. 进行修改和测试
-4. 确保所有功能正常工作
-5. 更新相关文档
-6. 提交更改
+修改文案时请同步 `_locales/zh_CN` 与 `_locales/en` 中的对应键，避免缺失。第三方库通过 `popup.html` 以 UMD 方式注入，页面脚本使用 ES6 模块。
 
-### 报告问题
-发现问题时，请通过以下方式报告：
-- 提供详细的复现步骤
-- 说明预期行为和实际行为
-- 附上相关截图或错误信息
-- 标明使用的浏览器版本和操作系统
+No build step or bundler is required — load the source directly:
 
-### 功能建议
-欢迎提出新功能建议，请说明：
-- 功能的具体用途
-- 预期的用户群体
-- 建议的实现方案
-- 对现有功能的影响
+1. Open `edge://extensions/` or `chrome://extensions/` and enable Developer Mode.
+2. Choose Load unpacked and point it at the repository root (the folder containing `manifest.json`).
+3. After editing, click Reload on the Extensions page.
 
-## 核心功能
+When changing UI text, update the matching keys in both `_locales/zh_CN` and `_locales/en`. Third-party libraries are injected as UMD builds from `popup.html`, while page scripts use ES6 modules.
 
-### 导线管理
-- **标准导线**：内置常用导线规格库，支持AWG、mm²等标准
-- **自定义导线**：允许输入特殊导线规格
-- **批量操作**：支持多行输入和快速编辑
-
-### 计算引擎
-- **二维填充算法**：模拟导线在截面上的最优排列
-- **蒙特卡洛模拟**：通过随机采样评估制造公差影响
-- **实时计算**：输入数据时自动更新结果
-
-### 可视化展示
-- **截面图**：显示导线排列的二维截面
-- **统计图表**：直径分布直方图和趋势图
-- **数据表格**：详细的计算结果和统计信息
-
-### 数据管理
-- **历史记录**：自动保存计算参数和结果
-- **配置存储**：保存用户偏好和标准设置
-- **数据导出**：支持CSV和图片格式导出
-
-## 数据源说明
-- 计算页与查询页的“导线标准”统一读取 `src/storage/Database` 目录下的 indexed JSON（如 `Aptiv_M-Spec.indexed.json`）。
-- 标准列表通过解析 [mspec.README.md](./src/storage/Database/mspec.README.md) 自动生成，避免硬编码。
-- 字段映射：线规→`WireSize`，类型→`WallThickness`，直径→`Specs["Cable Outside Diameter"]`。
-- 检索采用索引级联选择（byWireSize/byWallThickness/byWireType/byConductorDesign），详情参考 mspec.README。
-- 旧数据源（`src/storage/WireStandard`、`src/storage/standardWires.js`、`src/storage/wireStandardLoader.js`）已移除。
-- 多源合并与缓存：标准库可按需合并多个源，索引重建后缓存至本地（默认 24h TTL），加载失败自动回退并提示。
-
-## 技术架构
-
-### 前端技术
-- **HTML5/CSS3**：构建用户界面
-- **JavaScript ES6+**：实现业务逻辑
-- **Canvas API**：绘制图表和截面图
-- **Web Storage API**：本地数据持久化
-
-### 扩展架构
-- **Manifest V3**：最新的Chrome扩展标准
-- **Service Worker**：后台脚本处理
-- **Content Scripts**：页面内容注入
-- **Popup Interface**：主用户界面
-
-## 页面导览
-- **计算页**：输入标准/特殊导线与包裹物参数，运行模拟并生成截面图、历史折线图与统计信息。
-- **历史页**：查看历史记录、导出 CSV、清理条目；数据源为本地存储 `calculationHistory`。
-- **配置页**：维护自定义导线库、设置并保存模拟参数、恢复默认值，与标准库合并展示。
-- **查询页**：按 WireSize/WallThickness/WireType/ConductorDesign 多维筛选展示标准数据，支持多源合并与表头对齐。
-
-### 算法核心
-- **圆形填充算法**：基于物理模拟的导线排列
-- **碰撞检测**：高效的圆形碰撞检测算法
-- **统计分析**：标准差、置信区间等统计计算
-
-## 更新日志
-
-详细的版本更新记录请查看 [CHANGELOG.md](./CHANGELOG.md)
-
-## 许可证
-
-本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情。
-
-## 支持与联系
-
-如遇到问题或有任何建议，欢迎通过以下方式联系：
-- 提交 Issue
-- 发送邮件
-- 参与讨论
-
----
-
-**感谢使用线束直径计算工具！** 希望这个工具能为你的工程设计工作带来便利。
-
-# 推送到 GitHub（Windows）
-
-## 前置准备
-- 在 GitHub 创建远程仓库（例如：`https://github.com/<你的账户>/Wire-Bundle-Diameter-Calculation`）。
-- 确保已安装 Git，并在 PowerShell 中可用。
-
-## 初始化与首次推送
+## Windows 打包 / Build the release ZIP
 
 ```powershell
-# 初始化本地仓库（如果尚未初始化）
-git init
-
-# 可选：设置用户信息（全局）
-git config --global user.name "Your Name"
-git config --global user.email "you@example.com"
-
-# 将默认分支命名为 main
-git branch -M main
-
-# 添加远程仓库（替换为你的地址）
-git remote add origin https://github.com/<你的账户>/Wire-Bundle-Diameter-Calculation.git
-
-# 添加并提交文件
-git add .
-git commit -m "feat: 初始化项目与文档"
-
-# 推送到远程 main 分支并设置跟踪
-git push -u origin main
+.\build.bat
+.\build.bat --output C:\dist --clean
 ```
 
-## 后续更新与发布
+默认读取 `manifest.json` 版本并输出至 `release/`。可用 `--version` 覆盖包内版本，`--clean` 仅替换同名发布包。打包范围为扩展运行文件及更新日志。
 
-```powershell
-# 记录变更
-git add .
-git commit -m "docs: 更新 README 与 AGENTS 指南"
-git push
+The version defaults to `manifest.json` and the output directory to `release/`. Use `--version` to override the package version and `--clean` to replace an existing ZIP of the same name. The archive contains the runtime files and release notes.
 
-# 打标签（版本号与 manifest.json 保持一致）
-git tag v1.0.3.5
-git push origin v1.0.3.5
-```
+## 数据与隐私 / Data & Privacy
 
-## Release 与打包（可选）
-- 使用 `build.bat` 生成 ZIP 包（遵循 `.buildignore` 过滤），便于发布或分发。
-- 在 GitHub 创建 Release，附加打包 ZIP，版本号命名与标签/manifest 对齐。
-- 确保 [.gitignore](./.gitignore) 与 [.gitattributes](./.gitattributes) 已正确配置行尾与二进制文件策略。
+扩展不发送任何网络请求：导线目录随包内置，用户配置、自定义导线与历史记录仅保存在浏览器本地（`localStorage` / `chrome.storage.local`）。除 `storage` 外不申请任何权限，卸载扩展即清除全部数据。
 
-## 依赖加载与故障排查
-- 第三方库通过 UMD 方式在 [popup.html](./popup.html) 注入：`src/vendor/chart.umd.js`、`src/vendor/html2canvas.min.js`。
-- 若图表或导出异常：
-  - 检查 UMD 文件是否存在与路径是否正确；
-  - 确认页面已加载对应脚本；
-  - 参考组件实现：`src/components/chartRenderer.js`、`src/components/simulationRenderer.js`。
+The extension makes no network requests. The wire catalog ships with the package, and settings, custom wires and history stay in local browser storage (`localStorage` / `chrome.storage.local`). No permission other than `storage` is requested, and uninstalling the extension removes all data.
 
-## 国际化使用
-- 语言切换入口位于侧边栏；偏好存储于 `chrome.storage.local`。
-- 文案主要来源 `_locales/{lang}/messages.json`；帮助文档补充 `_locales/{lang}/help.json`。
-- 修改 UI 文案时请同步维护 `_locales` 双语键，避免缺失。
+## 版本与更新日志 / Version & Changelog
 
-# 手动打包脚本（选择性打包）
+版本号采用 `a.b.c.d` 格式，当前版本以 `manifest.json` 的 `version` 字段为准。用户可感知的变更记录在 [CHANGELOG.md](CHANGELOG.md)（机器可读副本为 [`Change log.json`](Change%20log.json)）。
 
-**作用**
-- 将项目核心运行文件按 .buildignore 规则进行过滤打包为 ZIP，便于上线或分发；不依赖第三方构建工具。
+Versions follow the `a.b.c.d` format and the current version is defined by `version` in `manifest.json`. User-facing changes are tracked in [CHANGELOG.md](CHANGELOG.md) (a machine-readable copy lives in [`Change log.json`](Change%20log.json)).
 
-**包含范围**
-- 必备：manifest.json、popup.html
-- 代码与资源：src/**、icons/**、_locales/**
-- 运行时静态：src/pages/help/assets/**、src/storage/**
+## 许可证 / License
 
-**脚本位置**
-- 批处理入口：[build.bat](./build.bat)
-- 核心逻辑（PowerShell）：[build-core.ps1](./build-core.ps1)
-- 忽略规则模板：[.buildignore](./.buildignore)
+本项目基于 [MIT License](LICENSE) 开源。
 
-**参数说明**
-- --version 指定版本号（覆盖 manifest.json）
-- --output 指定输出目录（默认 ./release）
-- --clean 打包前清理临时目录与同名旧包
-
-**使用示例（Windows）**
-
-```powershell
-# 默认打包到 ./release，版本号读取 manifest.json
-build.bat
-
-# 指定版本
-build.bat --version 10.3.4
-
-# 指定输出目录并清理
-build.bat --output C:\dist --clean
-```
-
-**命名与版本来源**
-- 压缩包命名：项目名称_v[版本号]_[YYYYMMDD].zip
-- 项目名称优先取 manifest.name；如为 __MSG_xxx__ 形式则使用仓库文件夹名
-- 版本号优先取 --version，否则读取 [manifest.json](./manifest.json) 的 version
-
-**忽略规则**
-- .buildignore 语法类似 .gitignore，支持注释、通配符、目录模式与反排除(!)
-- 常见排除：IDE目录、构建产物、测试/示例、临时与系统文件、环境配置、扩展产物等
-
-**日志与错误处理**
-- 日志文件：logs/build-YYYYMMDD-HHMMSS.log
-- 失败场景：缺少 manifest.json、版本解析失败、压缩失败等；脚本返回非零退出码
+Released under the [MIT License](LICENSE).

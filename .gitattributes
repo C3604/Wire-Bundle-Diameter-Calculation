@@ -38,3 +38,11 @@
 *.webm  binary
 *.mp3   binary
 *.wav   binary
+
+# Office 文档（如后续加入设计稿/规格书，按二进制处理）
+*.docx  binary
+*.xlsx  binary
+*.pptx  binary
+
+# 第三方库不计入 GitHub 语言统计与代码搜索
+src/vendor/** linguist-vendored

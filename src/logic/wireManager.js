@@ -1,130 +1,70 @@
-import { getJSON } from "../services/storage.js";
+// Return fresh rows so editing a draft cannot change the reset values.
+export function getDefaultCalculationInputs() {
+  return {
+    wireStandard: "DE",
+    standardRows: [
+      { gauge: "0.35", type: "FLRY-B", od: "", qty: "0" },
+      { gauge: "0.5", type: "FLRY-B", od: "", qty: "0" },
+    ],
+    highSpeedRows: [{ model: "Caleb RTK-031", qty: "0" }],
+    specialRows: [{ od: "2.5", qty: "0" }],
+    wrapRows: [{ thick: "0.5" }],
+  };
+}
 
-// 定义本地存储中使用的键
-const STORAGE_KEYS = {
-  CUSTOM_LIBRARIES: "userDefinedStandardWires", // 用户自定义的电线规格库
-  SIMULATION_PARAMETERS: "simulationParameters", // 用户自定义的模拟参数
+export const SIMULATION_PARAMETERS_KEY = "simulationParameters";
+
+export const simulationParameterSpecs = {
+  "sim-count": { key: "SIMULATION_COUNT", min: 1, max: 100, step: 1, initial: 10 },
+  pi: { key: "PI", min: 3.14, max: 3.15, step: "any", initial: 3.1415926535 },
+  r2r1: { key: "SNG_R2_TO_R1", min: 1, max: 1.1, step: 0.001, initial: 1.01 },
+  accel: { key: "ACCELERATION", min: 1, max: 3, step: 0.1, initial: 1.6 },
+  weight: { key: "WEIGHT_FACTOR", min: 1, max: 5, step: 0.1, initial: 2 },
+  conv: { key: "CONVERGENCE_THRESHOLD", min: 0.0001, max: 0.01, step: 0.0001, initial: 0.0012 },
+  "max-iter-run": { key: "MAX_ITERATIONS_RUNPACKING", min: 100, max: 1000, step: 10, initial: 500 },
+  "max-iter-step": { key: "MAX_ITERATIONS_PACKSTEP", min: 5, max: 30, step: 1, initial: 15 },
+  "container-adjust": { key: "CONTAINER_ADJUST_FACTOR", min: 0.01, max: 0.2, step: 0.01, initial: 0.05 },
 };
 
-// --- 电线规格管理 ---
-
-/**
- * 从 localStorage 获取用户自定义的电线库
- * @returns {Array} 用户电线库数组，如果不存在或解析失败则返回空数组
- */
-function getCustomWireLibraries() {
-  const arr = getJSON(STORAGE_KEYS.CUSTOM_LIBRARIES, []);
-  return Array.isArray(arr) ? arr : [];
+export function normalizeSimulationParameter(value, { min, max, step, initial }) {
+  const bounded = Number.isFinite(value) ? Math.max(min, Math.min(max, value)) : initial;
+  if (step === "any") return bounded;
+  return Number((min + Math.round((bounded - min) / step) * step).toFixed(10));
 }
 
-// 已由 pages/config/wiresStore.js 统一提供写入接口，移除此未使用导出
-
-/**
- * 获取合并后的有效电线标准库（基础标准库 + 用户自定义库）
- * @param {Array} baseStandard 可选，外部加载的基础标准库；不传则使用内置 standardWiresData
- * @returns {Array} 合并并排序后的电线规格数组
- */
-export function getEffectiveStandardWires(baseStandard) {
-  const base = Array.isArray(baseStandard) && baseStandard.length > 0 ? baseStandard : [];
-  const standardMap = new Map(
-    base.map((wire) => [String(wire.gauge).trim(), { ...wire }]),
-  );
-
-  const customWires = getCustomWireLibraries();
-  customWires.forEach((wire) => {
-    const key = String(wire.gauge).trim();
-    if (key) {
-      standardMap.set(key, { ...wire });
-    }
+export function validateSimulationParameters(params) {
+  if (!params || typeof params !== "object" || Array.isArray(params)) return false;
+  return Object.values(simulationParameterSpecs).every(({ key, min, max, step }) => {
+    if (!Object.hasOwn(params, key)) return true;
+    const value = params[key];
+    return Number.isFinite(value) && value >= min && value <= max &&
+      (step === "any" || step < 1 || Number.isInteger(value));
   });
-
-  return Array.from(standardMap.values()).sort((a, b) =>
-    String(a.gauge).localeCompare(String(b.gauge), "zh-CN", { numeric: true }),
-  );
 }
 
-export function buildGaugeOptionsWithCustomFirst(mspecWireSizes) {
-  const base = Array.isArray(mspecWireSizes) ? mspecWireSizes.map((v) => String(v)) : [];
-  const custom = getCustomWireLibraries()
-    .map((w) => String(w.gauge).trim())
-    .filter((g) => g !== "");
-  const seen = new Set();
-  const result = [];
-  custom.forEach((g) => {
-    if (!seen.has(g)) {
-      seen.add(g);
-      result.push(g);
-    }
-  });
-  base.forEach((g) => {
-    if (!seen.has(g)) {
-      seen.add(g);
-      result.push(g);
-    }
-  });
-  return result;
-}
-// --- 模拟参数管理 ---
-
-// 默认模拟参数（已与 ref/simulation.js 和 simulationConfig.json 对齐）
-const DEFAULT_SIMULATION_PARAMETERS = {
-  PI: 3.1415926535,
-  SNG_R2_TO_R1: 1.01,
-  ACCELERATION: 1.6,
-  WEIGHT_FACTOR: 2.0,
-  CONVERGENCE_THRESHOLD: 0.0012,
-  MAX_ITERATIONS_RUNPACKING: 500,
-  MAX_ITERATIONS_PACKSTEP: 15,
-  CONTAINER_ADJUST_FACTOR: 0.05,
-  SIMULATION_COUNT: 10,
-};
-
-/**
- * 获取模拟参数。优先从 localStorage 读取，如果失败或不存在则返回默认参数。
- * @returns {Object} 模拟参数对象
- */
-export function getSimulationParameters() {
-  const storedParamsString = localStorage.getItem(
-    STORAGE_KEYS.SIMULATION_PARAMETERS,
-  );
-  if (storedParamsString) {
-    try {
-      const storedParams = JSON.parse(storedParamsString);
-      // 确保所有必需的键都存在，防止因用户手动修改localStorage导致程序出错
-      return { ...DEFAULT_SIMULATION_PARAMETERS, ...storedParams };
-    } catch (error) {
-      console.error("从localStorage解析模拟参数失败:", error);
-    }
-  }
-  return { ...DEFAULT_SIMULATION_PARAMETERS };
-}
-
-/**
- * 将模拟参数保存到 localStorage
- * @param {Object} params - 要保存的参数对象
- */
-export function saveSimulationParameters(params) {
-  if (typeof params !== "object" || params === null) {
-    console.error("保存失败：模拟参数必须是一个对象。");
-    return;
-  }
-  localStorage.setItem(
-    STORAGE_KEYS.SIMULATION_PARAMETERS,
-    JSON.stringify(params),
-  );
-}
-
-/**
- * 恢复默认模拟参数（通过从 localStorage 中移除）
- */
-export function restoreDefaultSimulationParameters() {
-  localStorage.removeItem(STORAGE_KEYS.SIMULATION_PARAMETERS);
-}
-
-/**
- * 获取默认的模拟参数
- * @returns {Object} 默认参数对象
- */
 export function getDefaultSimulationParameters() {
-  return { ...DEFAULT_SIMULATION_PARAMETERS };
+  return Object.fromEntries(Object.values(simulationParameterSpecs).map(({ key, initial }) => [key, initial]));
+}
+
+export function getSimulationParameters() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(SIMULATION_PARAMETERS_KEY)) ?? {};
+    return Object.fromEntries(Object.values(simulationParameterSpecs).map((spec) => [
+      spec.key, normalizeSimulationParameter(stored[spec.key], spec),
+    ]));
+  } catch {
+    return getDefaultSimulationParameters();
+  }
+}
+
+export function saveSimulationParameters(params) {
+  if (!validateSimulationParameters(params)) throw new TypeError("Invalid simulation parameters");
+  const entries = Object.values(simulationParameterSpecs)
+    .filter(({ key }) => Object.hasOwn(params, key))
+    .map((spec) => [spec.key, normalizeSimulationParameter(params[spec.key], spec)]);
+  localStorage.setItem(SIMULATION_PARAMETERS_KEY, JSON.stringify(Object.fromEntries(entries)));
+}
+
+export function restoreDefaultSimulationParameters() {
+  localStorage.removeItem(SIMULATION_PARAMETERS_KEY);
 }

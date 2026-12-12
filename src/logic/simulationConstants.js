@@ -1,6 +1,6 @@
 // src/logic/simulationConstants.js
-// 约定：常量与线规数据均通过 wireManager 的最新数据动态获取；避免在此文件中维护静态副本。
-import { getSimulationParameters, getEffectiveStandardWires } from "./wireManager.js";
+// 约定：常量通过 wireManager 的最新数据动态获取；避免在此文件中维护静态副本。
+import { getSimulationParameters } from "./wireManager.js";
 
 // 初始加载一次模拟参数
 let simulationParameters = getSimulationParameters();
@@ -8,7 +8,7 @@ let simulationParameters = getSimulationParameters();
 // 导出动态参数对象（供需要完整参数的模块使用）
 export { simulationParameters };
 
-// 参数与数据统一由 wireManager 提供
+// 参数统一由 wireManager 提供
 
 
 // 线型枚举统一由 utils/wireTypes 提供，此处不再导出

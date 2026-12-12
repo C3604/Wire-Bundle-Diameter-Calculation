@@ -55,3 +55,8 @@ export function fastCheckCollision(x1, y1, r1, x2, y2, r2) {
 export function fRand(min, max) {
   return Math.random() * (max - min) + min;
 }
+
+export function isSupportedWireDiameter(diameter) {
+  // Keep squared distances and area inside the supported numeric range.
+  return Number.isFinite(diameter) && diameter >= 1e-8 && diameter <= 1e12;
+}

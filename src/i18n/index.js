@@ -324,6 +324,8 @@ class I18nManager {
       console.warn("i18n is not initialized yet. Skipping text update.");
       return;
     }
+    document.documentElement.lang = this.currentLanguage === "en" ? "en" : "zh-CN";
+    document.title = this.getMessage("extName");
     const elements = element.querySelectorAll("[data-i18n]");
     elements.forEach((el) => {
       const key = el.getAttribute("data-i18n");
