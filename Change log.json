@@ -1,12 +1,42 @@
 {
   "versions": [
     {
+      "version": "1.0.4.19",
+      "changes": [
+        "修复少量导线及部分混合线径组合模拟卡在未收敛状态、无法计算线束直径的问题。",
+        "修正极小自定义线径的重叠检测，避免模拟直径异常偏大。"
+      ],
+      "changesEn": [
+        "Fixed convergence stalls that prevented bundle diameter calculation for small wire counts and some mixed-diameter combinations.",
+        "Corrected overlap detection for very small custom wire diameters to prevent inflated simulation results."
+      ]
+    },
+    {
+      "version": "1.0.4.18",
+      "changes": [
+        "优化计算、历史、配置及帮助的工作台布局，完善窄屏结果定位、历史表头固定和配置草稿恢复。"
+      ],
+      "changesEn": [
+        "Refined the Calculate, History, Settings and Help workspaces with compact responsive layouts, accessible navigation, fixed history headers, automatic result positioning and retained settings drafts."
+      ]
+    },
+    {
       "version": "1.0.4.17",
       "changes": [
+        "统一计算、历史和配置页的操作图标，精简图标按钮的文字。",
+        "重新排布计算结果信息区，对齐主直径、输入摘要和直径明细。",
+        "界面、帮助和 CSV 统一使用“覆盖物”术语。",
+        "统一计算页四张表的序号列和删除列，使表头与各行对齐。",
+        "修正侧栏底部帮助图标和语言标签的居中对齐。",
         "更新中英文帮助与更新日志，补齐计算、导出预览和帮助控件的双语文案。",
         "修复旧版历史记录中标准名无法翻译时直接显示内部键名的问题。"
       ],
       "changesEn": [
+        "Unified action icons across Calculate, History and Settings, with concise icon-only controls.",
+        "Aligned the headline diameter, input summary and diameter details in the calculation results.",
+        "Standardized the term “Covering” across the interface, help and CSV export.",
+        "Aligned the row number and delete columns across all four calculation tables.",
+        "Centered the help icon and language label in the sidebar footer buttons.",
         "Updated bilingual help and release notes, and localized calculation, export preview and help controls.",
         "Fixed legacy history records showing internal translation keys when a standard name could not be resolved."
       ]
@@ -32,10 +62,10 @@
     {
       "version": "1.0.4.14",
       "changes": [
-        "首次打开、单项重置和全部重置统一使用预设导线、RTK-031、自定义线径及包裹物参数。"
+        "首次打开、单项重置和全部重置统一使用预设导线、RTK-031、自定义线径及覆盖物参数。"
       ],
       "changesEn": [
-        "Unified the preset wires, RTK-031, custom diameters and wrapping used at startup and when resetting."
+        "Unified the preset wires, RTK-031, custom diameters and covering used at startup and when resetting."
       ]
     },
     {
@@ -133,10 +163,10 @@
     {
       "version": "1.0.4.3",
       "changes": [
-        "计算前检查导线数量、外径、包裹厚度和公差，避免错误输入被截断后参与计算。"
+        "计算前检查导线数量、外径、覆盖物厚度和公差，避免错误输入被截断后参与计算。"
       ],
       "changesEn": [
-        "Validated wire quantities, outside diameters, wrapping thickness and tolerance before calculation."
+        "Validated wire quantities, outside diameters, covering thickness and tolerance before calculation."
       ]
     },
     {
@@ -151,10 +181,10 @@
     {
       "version": "1.0.4.1",
       "changes": [
-        "单根导线无包裹时，计算结果直接显示导线自身外径。"
+        "单根导线无覆盖物时，计算结果直接显示导线自身外径。"
       ],
       "changesEn": [
-        "A single unwrapped wire uses its own outside diameter."
+        "A single wire without covering uses its own outside diameter."
       ]
     },
     {

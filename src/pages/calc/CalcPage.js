@@ -8,6 +8,7 @@ import { loadUserCustomWires } from "../config/wiresStore.js";
 import highSpeedCatalog from "../../storage/Database/highSpeedWireCatalog.js";
 import i18n from "../../i18n/index.js";
 import { showToast, showConfirm } from "../../components/feedback.js";
+import { actionIcon, createIconButton } from "../../components/actionIcons.js";
 import { collectAndValidateInputs, parseDimension, parseWholeNumber } from "./inputCollector.js";
 import { getJSON, setJSON } from "../../services/storage.js";
 
@@ -108,7 +109,7 @@ export function renderCalcPage(container) {
           <!-- 标准导线列表区 -->
           <div class="group-wire-standard">
             <div class="group-title">
-              <div class="title-container"><span class="emoji">📏</span><span data-i18n="calc_group_standard_wire_title">标准导线</span></div>
+              <div class="title-container"><span data-i18n="calc_group_standard_wire_title">标准导线</span></div>
               <div class="group-actions calc-table">
                 <div class="actions-left">
                   <label>
@@ -118,8 +119,8 @@ export function renderCalcPage(container) {
                   <span id="wire-standard-loading" class="u-hidden" role="status" data-i18n="common_loading">加载中...</span>
                 </div>
                 <div class="actions-right">
-                  <button class="calc-table-btn icon-action" id="add-row-1" data-i18n-title="calc_group_standard_wire_button_add_tooltip" title="增加一行标准导线输入"><span class="add-row-icon" aria-hidden="true"></span></button>
-                  <button class="calc-table-btn icon-action" id="reset-table-1" data-i18n-title="calc_group_standard_wire_button_reset_tooltip" title="重置标准导线表格内容为默认值"><span class="reset-icon" aria-hidden="true"></span></button>
+                  <button type="button" class="calc-table-btn icon-action" id="add-row-1" data-i18n-title="calc_group_standard_wire_button_add_tooltip" title="增加一行标准导线输入">${actionIcon("add")}</button>
+                  <button type="button" class="calc-table-btn icon-action" id="reset-table-1" data-i18n-title="calc_group_standard_wire_button_reset_tooltip" title="重置标准导线表格内容为默认值">${actionIcon("reset")}</button>
                 </div>
               </div>
             </div>
@@ -148,10 +149,10 @@ export function renderCalcPage(container) {
           <!-- 高速导线列表区 -->
           <div class="group-wire-high-speed">
             <div class="group-title">
-              <div class="title-container"><span class="emoji" aria-hidden="true">⚡</span><span data-i18n="calc_high_speed_title">高速导线</span></div>
+              <div class="title-container"><span data-i18n="calc_high_speed_title">高速导线</span></div>
               <div class="group-actions">
-                <button class="calc-table-btn icon-action" id="add-high-speed" data-i18n-title="calc_high_speed_add" title="新增高速导线"><span class="add-row-icon" aria-hidden="true"></span></button>
-                <button class="calc-table-btn icon-action" id="reset-high-speed" data-i18n-title="calc_high_speed_reset" title="重置高速导线"><span class="reset-icon" aria-hidden="true"></span></button>
+                <button type="button" class="calc-table-btn icon-action" id="add-high-speed" data-i18n-title="calc_high_speed_add" title="新增高速导线">${actionIcon("add")}</button>
+                <button type="button" class="calc-table-btn icon-action" id="reset-high-speed" data-i18n-title="calc_high_speed_reset" title="重置高速导线">${actionIcon("reset")}</button>
               </div>
             </div>
             <div class="calc-table-content" id="table-content-high-speed">
@@ -178,10 +179,10 @@ export function renderCalcPage(container) {
           </div>
           <div class="group-wire-special">
             <div class="group-title">
-              <div class="title-container"><span class="emoji">🔗</span><span data-i18n="calc_group_special_wire_title">自定义线径</span></div>
+              <div class="title-container"><span data-i18n="calc_group_special_wire_title">自定义线径</span></div>
               <div class="group-actions">
-                <button class="calc-table-btn icon-action" id="add-row-2" data-i18n-title="calc_group_special_wire_button_add_tooltip" title="增加一行自定义线径输入"><span class="add-row-icon" aria-hidden="true"></span></button>
-                <button class="calc-table-btn icon-action" id="reset-table-2" data-i18n-title="calc_group_special_wire_button_reset_tooltip" title="重置自定义线径表格内容为默认值"><span class="reset-icon" aria-hidden="true"></span></button>
+                <button type="button" class="calc-table-btn icon-action" id="add-row-2" data-i18n-title="calc_group_special_wire_button_add_tooltip" title="增加一行自定义线径输入">${actionIcon("add")}</button>
+                <button type="button" class="calc-table-btn icon-action" id="reset-table-2" data-i18n-title="calc_group_special_wire_button_reset_tooltip" title="重置自定义线径表格内容为默认值">${actionIcon("reset")}</button>
               </div>
             </div>
             <div class="calc-table-content" id="table-content-2">
@@ -204,13 +205,13 @@ export function renderCalcPage(container) {
               </div>
             </div>
           </div>
-          <!-- 包裹物列表区 -->
+          <!-- 覆盖物列表区 -->
           <div class="group-wrap">
             <div class="group-title">
-              <div class="title-container"><span class="emoji">🛡️</span><span data-i18n="calc_group_wrap_title">包裹物</span></div>
+              <div class="title-container"><span data-i18n="calc_group_wrap_title">覆盖物</span></div>
               <div class="group-actions">
-                <button class="calc-table-btn icon-action" id="add-row-3" data-i18n-title="calc_group_wrap_button_add_tooltip" title="增加一层包裹物"><span class="add-row-icon" aria-hidden="true"></span></button>
-                <button class="calc-table-btn icon-action" id="reset-table-3" data-i18n-title="calc_group_wrap_button_reset_tooltip" title="重置包裹物表格内容为默认值"><span class="reset-icon" aria-hidden="true"></span></button>
+                <button type="button" class="calc-table-btn icon-action" id="add-row-3" data-i18n-title="calc_group_wrap_button_add_tooltip" title="增加一层覆盖物">${actionIcon("add")}</button>
+                <button type="button" class="calc-table-btn icon-action" id="reset-table-3" data-i18n-title="calc_group_wrap_button_reset_tooltip" title="重置覆盖物表格内容为默认值">${actionIcon("reset")}</button>
               </div>
             </div>
             <div class="calc-table-content" id="table-content-3">
@@ -235,9 +236,9 @@ export function renderCalcPage(container) {
           <!-- 制造公差区 -->
           <div class="group-tolerance">
             <div class="group-title">
-              <div class="title-container"><span class="emoji">📐</span><span data-i18n="calc_group_tolerance_title">制造公差</span></div>
+              <div class="title-container"><span data-i18n="calc_group_tolerance_title">制造公差</span></div>
               <div class="group-actions">
-                <button class="calc-table-btn icon-action" id="reset-tolerance" data-i18n-title="calc_group_tolerance_button_reset_tooltip" title="重置制造公差为默认值 (110%)"><span class="reset-icon" aria-hidden="true"></span></button>
+                <button type="button" class="calc-table-btn icon-action" id="reset-tolerance" data-i18n-title="calc_group_tolerance_button_reset_tooltip" title="重置制造公差为默认值 (110%)">${actionIcon("reset")}</button>
               </div>
             </div>
             <div class="drag-area-content">
@@ -256,7 +257,7 @@ export function renderCalcPage(container) {
           <!-- 截面模拟区 -->
           <div class="group-simulation chart-container-wrapper" id="simulation-section" hidden>
             <div class="group-title chart-area-title">
-              <div class="title-container"><span class="emoji">🖼️</span><span data-i18n="calc_group_simulation_title">截面模拟</span></div>
+              <div class="title-container"><span data-i18n="calc_group_simulation_title">截面模拟</span></div>
             </div>
             <div class="simulation-content-wrapper">
               <div class="simulation-area">
@@ -269,17 +270,22 @@ export function renderCalcPage(container) {
                 <!-- 高亮平均直径 -->
                 <div class="highlighted-result-area result-highlight-card">
                   <span class="result-metric-label" data-i18n="calc_result_diameter">线束直径</span>
-                  <span id="highlighted-avg-diameter" class="highlight-value result-metric-value" data-i18n-title="calc_result_highlight_tooltip" title="向上取整的最终平均直径，括号内为包含包裹物和公差的实际计算值 (保留两位小数)">--</span>
+                  <span id="highlighted-avg-diameter" class="highlight-value result-metric-value" data-i18n-title="calc_result_highlight_tooltip" title="向上取整的最终平均直径，括号内为包含覆盖物和公差的实际计算值 (保留两位小数)">--</span>
                 </div>
-                <!-- 输入统计区 -->
-                <div class="group-stats input-summary-container detail-separator-top">
-                  <!-- <div class="title-container"><span class="emoji">⚙️</span><span data-i18n="calc_group_stats_title">输入统计</span></div> -->
-                  <div id="input-summary">
-                    <div><span data-i18n="calc_group_stats_wire_count">总导线数量：</span><span id="total-wire-count" class="input-summary-value">0</span></div>
-                    <div><span data-i18n="calc_group_stats_wrap_count">总包裹物层数：</span><span id="total-wrap-count" class="input-summary-value">0</span></div>
-                    <div><span data-i18n="calc_group_stats_wrap_thickness">总包裹物厚度：</span><span id="total-wrap-thick" class="input-summary-value">0</span></div>
+                <dl id="input-summary">
+                  <div>
+                    <dt data-i18n="calc_group_stats_wire_count">导线总数</dt>
+                    <dd id="total-wire-count" class="input-summary-value">0</dd>
                   </div>
-                </div>
+                  <div>
+                    <dt data-i18n="calc_group_stats_wrap_count">覆盖物层数</dt>
+                    <dd id="total-wrap-count" class="input-summary-value">0</dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="calc_group_stats_wrap_thickness">覆盖物总厚度</dt>
+                    <dd class="input-summary-value"><span id="total-wrap-thick">0</span> <span class="input-summary-unit">mm</span></dd>
+                  </div>
+                </dl>
                 <table class="simulation-results-table result-details-card">
                   <thead>
                     <tr>
@@ -291,18 +297,18 @@ export function renderCalcPage(container) {
                   <tbody>
                     <tr>
                       <td data-i18n="calc_result_details_label_min">最小线径</td>
-                      <td><span id="min-wire-theoretical" data-i18n-title="calc_result_details_tooltip_theoretical" title="仅基于导线堆叠模拟计算的理论直径 (不含包裹物和公差)">--</span></td>
-                      <td><span id="min-wire" data-i18n-title="calc_result_details_tooltip_final" title="包含包裹物厚度和制造公差的最终计算直径">--</span></td>
+                      <td><span id="min-wire-theoretical" data-i18n-title="calc_result_details_tooltip_theoretical" title="仅基于导线堆叠模拟计算的理论直径 (不含覆盖物和公差)">--</span></td>
+                      <td><span id="min-wire" data-i18n-title="calc_result_details_tooltip_final" title="包含覆盖物厚度和制造公差的最终计算直径">--</span></td>
                     </tr>
                     <tr>
                       <td data-i18n="calc_result_details_label_max">最大线径</td>
-                      <td><span id="max-wire-theoretical" data-i18n-title="calc_result_details_tooltip_theoretical" title="仅基于导线堆叠模拟计算的理论直径 (不含包裹物和公差)">--</span></td>
-                      <td><span id="max-wire" data-i18n-title="calc_result_details_tooltip_final" title="包含包裹物厚度和制造公差的最终计算直径">--</span></td>
+                      <td><span id="max-wire-theoretical" data-i18n-title="calc_result_details_tooltip_theoretical" title="仅基于导线堆叠模拟计算的理论直径 (不含覆盖物和公差)">--</span></td>
+                      <td><span id="max-wire" data-i18n-title="calc_result_details_tooltip_final" title="包含覆盖物厚度和制造公差的最终计算直径">--</span></td>
                     </tr>
                     <tr>
                       <td data-i18n="calc_result_details_label_avg">平均线径</td>
-                      <td><span id="avg-wire-theoretical" data-i18n-title="calc_result_details_tooltip_theoretical" title="仅基于导线堆叠模拟计算的理论直径 (不含包裹物和公差)">--</span></td>
-                      <td><span id="avg-wire" data-i18n-title="calc_result_details_tooltip_final" title="包含包裹物厚度和制造公差的最终计算直径">--</span></td>
+                      <td><span id="avg-wire-theoretical" data-i18n-title="calc_result_details_tooltip_theoretical" title="仅基于导线堆叠模拟计算的理论直径 (不含覆盖物和公差)">--</span></td>
+                      <td><span id="avg-wire" data-i18n-title="calc_result_details_tooltip_final" title="包含覆盖物厚度和制造公差的最终计算直径">--</span></td>
                     </tr>
                   </tbody>
                 </table>
@@ -311,7 +317,7 @@ export function renderCalcPage(container) {
           </div>
           <!-- 计算结果区 -->
           <div class="group-result chart-container-wrapper" id="results-chart-section" hidden>
-            <div class="group-title chart-area-title"><div class="title-container"><span class="emoji">📊</span><span data-i18n="calc_results_chart_title">计算结果</span></div></div>
+            <div class="group-title chart-area-title"><div class="title-container"><span data-i18n="calc_results_chart_title">计算结果</span></div></div>
             <div class="results-chart-area" id="results-history-chart-container">
               <canvas id="results-history-chart"></canvas>
             </div>
@@ -323,9 +329,9 @@ export function renderCalcPage(container) {
           <input type="checkbox" id="save-history-checkbox" data-i18n-title="calc_bottom_bar_save_history_tooltip" title="勾选后，每次计算结果将自动保存到历史记录中">
           <label for="save-history-checkbox" data-i18n="calc_bottom_bar_save_history" data-i18n-title="calc_bottom_bar_save_history_tooltip" title="勾选后，每次计算结果将自动保存到历史记录中">保存历史记录</label>
         </div>
-        <button id="btn-export-image" class="action-bar-btn" data-i18n-title="calc_bottom_bar_export_image_tooltip" title="导出右侧结果为图片"><span class="emoji">🖼️</span><span class="text" data-i18n="calc_bottom_bar_export_image">导出结果</span></button>
-        <button id="btn-page-reset-all" class="action-bar-btn btn-reset-action" data-i18n-title="calc_bottom_bar_reset_all_tooltip" title="重置页面所有输入项为默认值"><span class="emoji">🧹</span><span class="text" data-i18n="calc_bottom_bar_reset_all">全部重置</span></button>
-        <button id="btn-page-calculate" class="action-bar-btn btn-calculate-action" data-i18n-title="calc_bottom_bar_calculate_tooltip" title="基于当前输入执行模拟计算并显示结果 (或按 Enter 键)"><span class="emoji">📏</span><span class="text" data-i18n="calc_bottom_bar_calculate">计算直径</span></button>
+        <button type="button" id="btn-export-image" class="action-bar-btn icon-action" disabled data-i18n-title="calc_export_requires_result" title="计算后可导出结果">${actionIcon("image")}</button>
+        <button type="button" id="btn-page-reset-all" class="action-bar-btn btn-reset-action icon-action" data-i18n-title="calc_bottom_bar_reset_all_tooltip" title="重置页面所有输入项为默认值">${actionIcon("reset")}</button>
+        <button type="button" id="btn-page-calculate" class="action-bar-btn btn-calculate-action" data-i18n-title="calc_bottom_bar_calculate_tooltip" title="基于当前输入执行模拟计算并显示结果 (或按 Enter 键)">${actionIcon("calculate")}<span class="text" data-i18n="calc_bottom_bar_calculate">计算直径</span></button>
       </div>
     </div>
   `;
@@ -452,12 +458,17 @@ export function renderCalcPage(container) {
     }
     session.calcLayoutEl = calcLayoutEl;
 
-    // 导出按钮：默认不可见且不可用，待生成模拟后再启用
     const exportBtn = container.querySelector("#btn-export-image");
-    if (exportBtn) {
-      exportBtn.style.display = "none";
-      exportBtn.disabled = true;
+    function updateExportButton(available) {
+      if (!exportBtn) return;
+      const key = available ? "calc_bottom_bar_export_image_tooltip" : "calc_export_requires_result";
+      const label = i18n.getMessage(key);
+      exportBtn.disabled = !available;
+      exportBtn.dataset.i18nTitle = key;
+      exportBtn.title = label;
+      exportBtn.setAttribute("aria-label", label);
     }
+    updateExportButton(false);
 
     // --- 导出右侧为图片并预览（放置在作用域内以访问 calcLayoutEl/container） ---
     function openImagePreviewModal(dataUrl, blob) {
@@ -493,13 +504,7 @@ export function renderCalcPage(container) {
       header.style.borderBottom = "1px solid #eee";
       const title = document.createElement("div");
       title.textContent = i18n.getMessage("export_preview_title");
-      const closeBtn = document.createElement("button");
-      closeBtn.textContent = "✖";
-      closeBtn.title = i18n.getMessage("export_preview_close");
-      closeBtn.style.border = "none";
-      closeBtn.style.background = "transparent";
-      closeBtn.style.fontSize = "18px";
-      closeBtn.style.cursor = "pointer";
+      const closeBtn = createIconButton("close", "export_preview_close", "btn-icon");
       closeBtn.onclick = () => document.body.removeChild(overlay);
       header.appendChild(title);
       header.appendChild(closeBtn);
@@ -529,9 +534,7 @@ export function renderCalcPage(container) {
       footer.style.padding = "12px 16px";
       footer.style.borderTop = "1px solid #eee";
       footer.style.justifyContent = "flex-end";
-      const copyBtn = document.createElement("button");
-      copyBtn.textContent = i18n.getMessage("export_copy_image");
-      copyBtn.className = "action-bar-btn";
+      const copyBtn = createIconButton("copy", "export_copy_image", "action-bar-btn");
       copyBtn.onclick = async () => {
         try {
           if (navigator.clipboard && window.ClipboardItem && blob) {
@@ -547,9 +550,7 @@ export function renderCalcPage(container) {
           showToast(i18n.getMessage("export_copy_error"), "error");
         }
       };
-      const downloadBtn = document.createElement("button");
-      downloadBtn.textContent = i18n.getMessage("export_download_image");
-      downloadBtn.className = "action-bar-btn";
+      const downloadBtn = createIconButton("download", "export_download_image", "action-bar-btn");
       downloadBtn.onclick = () => {
         const a = document.createElement("a");
         a.href = dataUrl;
@@ -743,10 +744,7 @@ export function renderCalcPage(container) {
           scheduleSaveState();
         };
         qty.addEventListener("keydown", handleInputEnter);
-        const del = document.createElement("button");
-        del.className = "btn-icon btn-danger";
-        del.textContent = "❌";
-        del.title = i18n.getMessage("common_delete");
+        const del = createIconButton("delete", "common_delete", "btn-icon btn-danger");
         del.onclick = () => {
           highSpeedRows.splice(highSpeedRows.indexOf(row), 1);
           renderHighSpeedRows();
@@ -778,7 +776,7 @@ export function renderCalcPage(container) {
     const resetBtn2 = calcLayoutEl.querySelector("#reset-table-2");
     let specialRows = getDefaultCalculationInputs().specialRows;
 
-    // --- 包裹物表格逻辑变量 ---
+    // --- 覆盖物表格逻辑变量 ---
     const table3Body = calcLayoutEl.querySelector(
       "#main-data-table-wrap-body tbody",
     );
@@ -930,10 +928,7 @@ export function renderCalcPage(container) {
         tr.appendChild(tdQty);
         // 删除
         const tdDel = document.createElement("td");
-        const btnDel = document.createElement("button");
-        btnDel.textContent = "❌";
-        btnDel.className = "btn-icon btn-danger";
-        btnDel.title = i18n.getMessage("common_delete");
+        const btnDel = createIconButton("delete", "common_delete", "btn-icon btn-danger");
         btnDel.onclick = () => {
           standardRows.splice(idx, 1);
           renderStandardRows();
@@ -1025,10 +1020,7 @@ export function renderCalcPage(container) {
         tr.appendChild(tdQty);
         // 删除
         const tdDel = document.createElement("td");
-        const btnDel = document.createElement("button");
-        btnDel.textContent = "❌";
-        btnDel.className = "btn-icon btn-danger";
-        btnDel.title = i18n.getMessage("common_delete");
+        const btnDel = createIconButton("delete", "common_delete", "btn-icon btn-danger");
         btnDel.onclick = () => {
           specialRows.splice(idx, 1);
           renderSpecialRows();
@@ -1062,7 +1054,7 @@ export function renderCalcPage(container) {
     };
     renderSpecialRows();
 
-    // --- 包裹物表格逻辑 ---
+    // --- 覆盖物表格逻辑 ---
     function renderWrapRows() {
       // 滚动条逻辑：始终显示滚动条轨道
       const table3BodyWrapper = calcLayoutEl.querySelector(
@@ -1101,10 +1093,7 @@ export function renderCalcPage(container) {
         tr.appendChild(tdThick);
         // 删除
         const tdDel = document.createElement("td");
-        const btnDel = document.createElement("button");
-        btnDel.textContent = "❌";
-        btnDel.className = "btn-icon btn-danger";
-        btnDel.title = i18n.getMessage("common_delete");
+        const btnDel = createIconButton("delete", "common_delete", "btn-icon btn-danger");
         btnDel.onclick = () => {
           wrapRows.splice(idx, 1);
           renderWrapRows();
@@ -1231,11 +1220,7 @@ export function renderCalcPage(container) {
       renderLegend([]); // 清空图例显示
       simulationSection.hidden = true;
       resultsChartSection.hidden = true;
-      // 清理时禁用并隐藏导出按钮
-      if (exportBtn) {
-        exportBtn.style.display = "none";
-        exportBtn.disabled = true;
-      }
+      updateExportButton(false);
     }
 
     // 统一的输入收集与校验流程已抽离至 ./calc/inputCollector.js
@@ -1259,9 +1244,10 @@ export function renderCalcPage(container) {
 
     const btnPageCalculate = container.querySelector("#btn-page-calculate");
     if (btnPageCalculate) {
+      const calculateLabel = btnPageCalculate.querySelector(".text");
       btnPageCalculate.onclick = () => {
         btnPageCalculate.disabled = true;
-        btnPageCalculate.textContent = i18n.getMessage(
+        calculateLabel.textContent = i18n.getMessage(
           "calc_bottom_bar_calculating",
         );
 
@@ -1290,7 +1276,7 @@ export function renderCalcPage(container) {
             showToast(i18n.getMessage("calc_message_no_valid_wires"), "warning");
           }
           btnPageCalculate.disabled = false;
-          btnPageCalculate.textContent = i18n.getMessage(
+          calculateLabel.textContent = i18n.getMessage(
             "calc_bottom_bar_calculate",
           );
           return;
@@ -1316,7 +1302,7 @@ export function renderCalcPage(container) {
         setTimeout(() => {
           // 会话守卫：切页/切语言后旧回调直接退出，不写 DOM/不 toast/不改按钮
           if (!isSessionActive(session)) return;
-          const simulationDiameters = []; // 存储每次模拟的堆叠直径（不含包裹和公差）
+          const simulationDiameters = []; // 存储每次模拟的堆叠直径（不含覆盖物和公差）
           let tempLastCirclesData = null; // 临时存储最后一次模拟的圆形数据
           currentDiameterColorMap = []; // 重置颜色映射
 
@@ -1447,7 +1433,7 @@ export function renderCalcPage(container) {
               calcLayoutEl.querySelector("#avg-wire-theoretical").textContent =
                 avgSimOD.toFixed(3) + " mm";
 
-              // Final values (with wrapping and tolerance)
+              // Final values (with covering and tolerance)
               const finalAvgODText = !isNaN(finalAvgODValue)
                 ? finalAvgODValue.toFixed(3) + " mm"
                 : i18n.getMessage("calc_result_error");
@@ -1498,10 +1484,11 @@ export function renderCalcPage(container) {
               );
 
               renderLegend(currentDiameterColorMap); // 渲染图例
-              // 生成有效结果后，显示并启用导出按钮
-              if (exportBtn) {
-                exportBtn.style.display = ""; // 恢复默认显示
-                exportBtn.disabled = false;
+              updateExportButton(true);
+              // When the result is below the viewport, expose it immediately.
+              const visibleResult = simulationSection.getBoundingClientRect();
+              if (visibleResult.top >= window.innerHeight - 100) {
+                simulationSection.scrollIntoView({ block: "start", behavior: "auto" });
               }
               // 保存历史记录（成功结果时）—— 使用 container 作用域
               // （checkbox 在 .calc-bottom-bar 里，不在 .layout-calc 后代）
@@ -1615,7 +1602,7 @@ export function renderCalcPage(container) {
             // 只有会话仍活动且按钮仍在 DOM 中才恢复；否则说明用户已切页
             if (isSessionActive(session) && btnPageCalculate.isConnected) {
               btnPageCalculate.disabled = false;
-              btnPageCalculate.textContent = i18n.getMessage(
+              calculateLabel.textContent = i18n.getMessage(
                 "calc_bottom_bar_calculate",
               );
             }
@@ -1631,7 +1618,7 @@ export function renderCalcPage(container) {
     initStandardDropdown();
     renderHighSpeedRows();
 
-    // 3. 渲染可直接编辑的导线和包裹物
+    // 3. 渲染可直接编辑的导线和覆盖物
     renderSpecialRows();
     renderWrapRows();
 

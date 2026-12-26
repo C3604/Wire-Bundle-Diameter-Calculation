@@ -55,7 +55,7 @@ export function calculateContactNorm(circles, gridData) {
         const penetration = Math.abs(
           distFromCenter + circle_i.r - innerContainerRadius,
         ); // 计算穿透深度
-        if (penetration > 1e-9) {
+        if (penetration > 0) {
           circles[1].n++;
           circle_i.n++;
           circles[1].d += penetration;
@@ -67,7 +67,7 @@ export function calculateContactNorm(circles, gridData) {
         const penetration = Math.abs(
           distFromCenter + circle_i.r - innerContainerRadius,
         );
-        if (penetration > 1e-9) {
+        if (penetration > 0) {
           circles[1].n++;
           circle_i.n++;
           circles[1].d += penetration;
@@ -97,10 +97,10 @@ export function calculateContactNorm(circles, gridData) {
         const distSq = dx * dx + dy * dy;
         const totalRadius = circle_i.r + circle_j.r;
         const totalRadiusSq = totalRadius * totalRadius;
-        if (distSq < totalRadiusSq - 1e-9) {
+        if (distSq < totalRadiusSq) {
           const dist = Math.sqrt(distSq);
           const penetration = Math.abs(totalRadius - dist); // 穿透深度
-          if (penetration > 1e-9) {
+          if (penetration > 0) {
             circle_i.n++;
             circle_j.n++;
             penetration_i += penetration;
@@ -153,7 +153,7 @@ export function packStep(circles, acceleration, PI, WEIGHT_FACTOR, gridData) {
     if (boundaryDist >= 0 && distSqFromCenter > boundaryDist * boundaryDist) {
       // 圆形在容器内且超出边界
       const distFromCenter = Math.sqrt(distSqFromCenter);
-      if (distFromCenter > 1e-9) {
+      if (distFromCenter > 0) {
         const overlap = distFromCenter - boundaryDist;
         const pushFactor = overlap / distFromCenter;
         circle_i.x -= circle_i.x * pushFactor;
@@ -162,7 +162,7 @@ export function packStep(circles, acceleration, PI, WEIGHT_FACTOR, gridData) {
     } else if (boundaryDist < 0) {
       // 圆形半径大于容器半径，或者完全在容器外的情况
       const distFromCenter = Math.sqrt(distSqFromCenter);
-      if (distFromCenter > 1e-9) {
+      if (distFromCenter > 0) {
         const overlap = distFromCenter + circle_i.r - innerContainerRadius; // 这种情况下 overlap 的计算方式不同
         const pushFactor = (overlap / distFromCenter) * 1.1; // 更强的推力
         circle_i.x -= circle_i.x * pushFactor;
@@ -192,9 +192,9 @@ export function packStep(circles, acceleration, PI, WEIGHT_FACTOR, gridData) {
         const totalRadius = circle_i.r + circle_j.r;
         const totalRadiusSq = totalRadius * totalRadius;
 
-        if (distSq < totalRadiusSq - 1e-9) {
+        if (distSq < totalRadiusSq) {
           const dist = Math.sqrt(distSq);
-          if (dist > 1e-9) {
+          if (dist > 0) {
             // 发生重叠且不完全重合
             const overlap = totalRadius - dist;
 
@@ -212,7 +212,7 @@ export function packStep(circles, acceleration, PI, WEIGHT_FACTOR, gridData) {
             circle_j.x += dx * moveFactor * ratio_j;
             circle_j.y += dy * moveFactor * ratio_j;
           } else {
-            // 圆心几乎重合，随机推开
+            // 圆心重合，随机推开
             const angle = Math.random() * 2 * PI;
             const pushDist = (circle_i.r || 0.1) * 0.1; // 推开一小段距离
             circle_i.x -= Math.cos(angle) * pushDist;
@@ -253,7 +253,6 @@ export function runPackingSimulation(circles, params) {
   let lastAvgPenetration = 0.0;
   let iterations = 0;
   let accelerationLocal = ACCELERATION;
-  let containerAdjustLocal = CONTAINER_ADJUST_FACTOR;
   const convergenceSeries = [];
   const innerExitReasons = [];
   let gridData = buildSpatialGrid(circles);
@@ -262,14 +261,10 @@ export function runPackingSimulation(circles, params) {
     avgPenetration > CONVERGENCE_THRESHOLD &&
     iterations < MAX_ITERATIONS_RUNPACKING
   ) {
-    // 如果平均穿透仍然较大，适当增大内层容器半径
-    if (avgPenetration > CONVERGENCE_THRESHOLD * 5) {
-      const severity = Math.min(avgPenetration / (CONVERGENCE_THRESHOLD * 5), 2);
-      containerAdjustLocal = Math.min(Math.max(CONTAINER_ADJUST_FACTOR * (1 + 0.5 * severity), 0.04), 0.08);
-      circles[1].r *= 1 + containerAdjustLocal * Math.min(avgPenetration, 0.3);
-    } else {
-      containerAdjustLocal = CONTAINER_ADJUST_FACTOR;
-    }
+    // 未达到收敛阈值时持续扩张，避免残余穿透使模拟卡在固定容器内。
+    const severity = Math.min(avgPenetration / (CONVERGENCE_THRESHOLD * 5), 2);
+    const containerAdjustLocal = Math.min(Math.max(CONTAINER_ADJUST_FACTOR * (1 + 0.5 * severity), 0.04), 0.08);
+    circles[1].r *= 1 + containerAdjustLocal * Math.min(avgPenetration, 0.3);
     circles[0].r = circles[1].r * SNG_R2_TO_R1; // 外层容器半径随内层容器半径调整
 
     for (let i = 0; i < MAX_ITERATIONS_PACKSTEP; i++) {
@@ -429,7 +424,7 @@ function buildSpatialGrid(circles) {
     const c = circles[i];
     if (c && c.r > maxR) maxR = c.r;
   }
-  const cellSize = Math.max(1e-6, maxR * 2);
+  const cellSize = maxR > 0 ? maxR * 2 : 1;
   const grid = new Map();
   for (let i = 2; i < circles.length; i++) {
     const c = circles[i];

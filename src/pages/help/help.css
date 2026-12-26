@@ -398,3 +398,47 @@ a.search-result-item > span {
 
 main table { width: 100%; border-collapse: collapse; }
 main th, main td { padding: 8px; border-bottom: 1px solid var(--color-border-soft); text-align: left; }
+
+/* Match the application's compact typography and reading rhythm. */
+header h1 {
+    text-align: left;
+    font-size: clamp(20px, 3vw, 28px);
+    margin: 0 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-border-soft);
+    color: var(--color-text);
+}
+
+main section {
+    scroll-margin-top: 16px;
+}
+
+main p {
+    max-width: 72ch;
+}
+
+@media (max-width: 760px) {
+    #toc:has(> .search-results.show):not(.collapsed) {
+        position: static;
+        width: 100%;
+        max-width: none;
+        height: auto;
+        max-height: 35vh;
+        margin: 0 0 16px;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        box-sizing: border-box;
+    }
+
+    #toc:has(> .search-results.show):not(.collapsed) > h2,
+    #toc:has(> .search-results.show):not(.collapsed) > #toc-toggle-btn {
+        display: none;
+    }
+
+    #toc:has(> .search-results.show):not(.collapsed) .search-results {
+        margin: 0;
+        max-height: calc(35vh - 4px);
+    }
+}

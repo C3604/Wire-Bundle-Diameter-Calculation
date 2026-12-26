@@ -41,7 +41,7 @@
     "description": "Config page simulation count description"
   },
   "extDescription": {
-    "message": "A wire bundle diameter estimation tool based on 2D circular packing, supporting multiple wire specifications, wrapping layers, visualization and configuration management.",
+    "message": "A wire bundle diameter estimation tool based on 2D circular packing, supporting multiple wire specifications, covering layers, visualization and configuration management.",
     "description": "Extension description"
   },
   "app": {
@@ -157,7 +157,7 @@
     "description": "Index column header"
   },
   "calc_group_special_wire_table_header_diameter": {
-    "message": "Diameter(mm)",
+    "message": "Diameter (mm)",
     "description": "Diameter column header"
   },
   "calc_group_special_wire_table_header_count": {
@@ -169,23 +169,23 @@
     "description": "Delete column header"
   },
   "calc_group_wrap_title": {
-    "message": "Wrapping",
-    "description": "Wrapping section title"
+    "message": "Covering",
+    "description": "Covering section title"
   },
   "calc_group_wrap_button_add": {
     "message": "Add",
-    "description": "Add wrapping button"
+    "description": "Add covering button"
   },
   "calc_group_wrap_button_reset": {
     "message": "Reset",
-    "description": "Reset wrapping button"
+    "description": "Reset covering button"
   },
   "calc_group_wrap_table_header_index": {
     "message": "No.",
     "description": "Index column header"
   },
   "calc_group_wrap_table_header_thickness": {
-    "message": "Thickness(mm)",
+    "message": "Thickness (mm)",
     "description": "Thickness column header"
   },
   "calc_group_wrap_table_header_delete": {
@@ -217,16 +217,16 @@
     "description": "Input statistics section title"
   },
   "calc_group_stats_wire_count": {
-    "message": "Total Wire Quantity: ",
+    "message": "Total wires",
     "description": "Total wire quantity label"
   },
   "calc_group_stats_wrap_count": {
-    "message": "Total Wrapping Layers: ",
-    "description": "Total wrapping layers label"
+    "message": "Covering layers",
+    "description": "Total covering layers label"
   },
   "calc_group_stats_wrap_thickness": {
-    "message": "Total wrapping thickness: ",
-    "description": "Total wrapping thickness label"
+    "message": "Covering thickness",
+    "description": "Total covering thickness label"
   },
   "calc_group_result_title": {
     "message": "Diameter Calculation Details",
@@ -304,7 +304,7 @@
     "message": "{kind}, row {row}: Enter a whole-number quantity and an outside diameter between 1e-8 and 1e12 mm."
   },
   "calc_message_invalid_wrap_row": {
-    "message": "Wrap layer {row}: Enter a valid non-negative thickness."
+    "message": "Covering layer {row}: Enter a valid non-negative thickness."
   },
   "calc_message_invalid_tolerance": {
     "message": "Enter a whole-number tolerance from 100 to 200."
@@ -393,8 +393,8 @@
     "description": "Custom Diameters column header"
   },
   "history_table_header_wrapping": {
-    "message": "Wrapping",
-    "description": "Wrapping column header"
+    "message": "Covering",
+    "description": "Covering column header"
   },
   "history_table_header_tolerance": {
     "message": "Tolerance",
@@ -605,11 +605,11 @@
     "description": "Label for average diameter row in calculation details table"
   },
   "calc_result_details_tooltip_theoretical": {
-    "message": "Theoretical diameter based only on wire stacking simulation (excluding wrapping and tolerance)",
+    "message": "Theoretical diameter based only on wire stacking simulation (excluding covering and tolerance)",
     "description": "Tooltip for the theoretical diameter value"
   },
   "calc_result_details_tooltip_final": {
-    "message": "Final calculated diameter including wrapping thickness and manufacturing tolerance",
+    "message": "Final calculated diameter including covering thickness and manufacturing tolerance",
     "description": "Tooltip for the final calculated diameter value"
   },
   "calc_results_chart_title": {
@@ -649,7 +649,7 @@
     "description": "Confirmation message when resetting all inputs"
   },
   "calc_result_highlight_tooltip": {
-    "message": "Final average diameter rounded up, with the actual calculated value (including wrapping and tolerance) in parentheses (to 2 decimal places)",
+    "message": "Final average diameter rounded up, with the actual calculated value (including covering and tolerance) in parentheses (to 2 decimal places)",
     "description": "Tooltip for the highlighted average diameter result"
   },
   "calc_result_error": {
@@ -729,8 +729,8 @@
     "description": "CSV header for Custom Diameters column."
   },
   "history_csv_header_wrapping": {
-    "message": "Wrapping",
-    "description": "CSV header for wrapping column."
+    "message": "Covering",
+    "description": "CSV header for covering column."
   },
   "history_csv_header_tolerance": {
     "message": "Tolerance (%)",
@@ -773,12 +773,12 @@
     "description": "Tooltip for the reset Custom Diameters button"
   },
   "calc_group_wrap_button_add_tooltip": {
-    "message": "Add a new layer of wrapping",
-    "description": "Tooltip for the add wrapping button"
+    "message": "Add a new layer of covering",
+    "description": "Tooltip for the add covering button"
   },
   "calc_group_wrap_button_reset_tooltip": {
-    "message": "Reset the wrapping table to default values",
-    "description": "Tooltip for the reset wrapping button"
+    "message": "Reset the covering table to default values",
+    "description": "Tooltip for the reset covering button"
   },
   "calc_group_tolerance_button_reset_tooltip": {
     "message": "Reset manufacturing tolerance to default value (110%)",
@@ -879,7 +879,7 @@
     "description": "Generic type header"
   },
   "common_diameter_mm": {
-    "message": "Diameter(mm)",
+    "message": "Diameter (mm)",
     "description": "Generic diameter header"
   },
   "common_qty": {
@@ -896,5 +896,10 @@
   "feedback_close": {"message":"Close"},
   "changelog_load_error": {"message":"Could not load the changelog."},
   "export_preview_close": {"message":"Close preview"},
-  "export_preview_alt": {"message":"Exported calculation results"}
+  "export_preview_alt": {"message":"Exported calculation results"},
+  "history_export_csv_action": { "message": "Export CSV" },
+  "history_empty": {"message":"No calculations saved yet"},
+  "calc_chart_run": {"message":"Run {index}"},
+  "calc_chart_diameter": {"message":"Simulated diameter (mm)"},
+  "calc_export_requires_result": {"message":"Calculate before exporting results"}
 }

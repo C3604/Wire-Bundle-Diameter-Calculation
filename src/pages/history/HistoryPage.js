@@ -1,6 +1,7 @@
 import highSpeedCatalog from "../../storage/Database/highSpeedWireCatalog.js";
 import i18n from "../../i18n/index.js";
 import { showToast, showConfirm } from "../../components/feedback.js";
+import { actionIcon } from "../../components/actionIcons.js";
 import { getJSON, remove } from "../../services/storage.js";
 import { getWireTypeLabel } from "../../utils/wireTypes.js";
 
@@ -61,10 +62,10 @@ export function renderHistoryPage(container) {
       <div class="layout-history">
         <div class="group-history-list">
           <div class="group-title">
-            <div class="title-container"><span class="emoji">📄</span><span data-i18n="history_title">历史记录列表</span></div>
+            <div class="title-container"><span data-i18n="history_title">历史记录列表</span></div>
             <div class="group-actions">
-              <button class="calc-table-btn" id="export-csv-btn"><span class="emoji">📤</span><span class="text" data-i18n="common_export">导出</span></button>
-              <button class="calc-table-btn btn-danger" id="clear-history-btn"><span class="emoji">🗑️</span><span class="text" data-i18n="history_button_clear">清除历史</span></button>
+              <button type="button" class="calc-table-btn icon-action" id="export-csv-btn" data-i18n-title="history_export_csv_action" title="导出 CSV">${actionIcon("download")}</button>
+              <button type="button" class="calc-table-btn btn-danger icon-action" id="clear-history-btn" data-i18n-title="history_button_clear" title="清除历史">${actionIcon("delete")}</button>
             </div>
           </div>
           <div class="calc-table-content" id="history-table-content">
@@ -77,7 +78,7 @@ export function renderHistoryPage(container) {
                     <th data-i18n="history_table_header_standard_wires">标准导线</th>
                     <th data-i18n="history_table_header_high_speed_wires">高速导线</th>
                     <th data-i18n="history_table_header_special_wires">自定义线径</th>
-                    <th data-i18n="history_table_header_wrapping">包裹</th>
+                    <th data-i18n="history_table_header_wrapping">覆盖物</th>
                     <th data-i18n="history_table_header_tolerance">公差</th>
                     <th data-i18n="history_table_header_max_theoretical">理论最大直径</th>
                     <th data-i18n="history_table_header_min_theoretical">理论最小直径</th>
@@ -93,6 +94,7 @@ export function renderHistoryPage(container) {
               </table>
             </div>
           </div>
+          <p id="history-empty" class="history-empty" data-i18n="history_empty" hidden></p>
         </div>
       </div>
     </div>
@@ -111,6 +113,7 @@ export function renderHistoryPage(container) {
         const history = getJSON("calculationHistory", []).map(normalizeHistoryEntry);
         historyTableBody.innerHTML = "";
         clearHistoryBtn.disabled = exportCsvBtn.disabled = history.length === 0;
+        container.querySelector("#history-empty").hidden = history.length > 0;
         if (history.length > 0) {
           // 为了更好的可读性，后保存的记录显示在前面
           history
@@ -168,6 +171,7 @@ export function renderHistoryPage(container) {
       } catch (e) {
         console.error("加载历史记录失败:", e);
         clearHistoryBtn.disabled = exportCsvBtn.disabled = true;
+        container.querySelector("#history-empty").hidden = true;
         historyTableBody.innerHTML = "";
         const trErr = document.createElement("tr");
         const tdErr = document.createElement("td");
@@ -181,19 +185,7 @@ export function renderHistoryPage(container) {
       }
     }
 
-    // 调整表头以匹配可能出现的滚动条
-    const bodyWrapper = container.querySelector("#history-table-body-wrapper");
-    const headerWrapper = container.querySelector(
-      "#history-table-header-wrapper",
-    );
-    if (bodyWrapper && headerWrapper) {
-      const scrollbarWidth = bodyWrapper.offsetWidth - bodyWrapper.clientWidth;
-      if (scrollbarWidth > 0) {
-        headerWrapper.style.paddingRight = `${scrollbarWidth}px`;
-      } else {
-        headerWrapper.style.paddingRight = "0px";
-      }
-    }
+
   }
 
   if (clearHistoryBtn) {

@@ -1,3 +1,5 @@
+import i18n from "../i18n/index.js";
+
 // src/components/chartRenderer.js
 // Chart 获取封装：优先从全局作用域读取（由 popup.html 引入 UMD），缺失时给出明确错误
 function getChartOrThrow() {
@@ -45,9 +47,10 @@ export function renderSimulationHistoryChart(
       return null;
     }
     currentChartInstance.data.labels = diameters.map(
-      (_, index) => `模拟 ${index + 1}`,
+      (_, index) => i18n.getMessage("calc_chart_run", { index: index + 1 }),
     );
     currentChartInstance.data.datasets[0].data = diameters;
+    currentChartInstance.data.datasets[0].label = i18n.getMessage("calc_chart_diameter");
     currentChartInstance.update();
     return currentChartInstance;
   }
@@ -57,7 +60,7 @@ export function renderSimulationHistoryChart(
     return null;
   }
 
-  const labels = diameters.map((_, index) => `模拟 ${index + 1}`);
+  const labels = diameters.map((_, index) => i18n.getMessage("calc_chart_run", { index: index + 1 }));
 
   try {
     const ChartCtor = getChartOrThrow();
@@ -70,7 +73,7 @@ export function renderSimulationHistoryChart(
         labels: labels,
         datasets: [
           {
-            label: "模拟直径 (mm)",
+            label: i18n.getMessage("calc_chart_diameter"),
             data: diameters,
             borderColor: theme.getPropertyValue("--color-primary").trim(),
             fill: false,

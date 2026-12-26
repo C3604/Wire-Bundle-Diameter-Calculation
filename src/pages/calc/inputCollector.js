@@ -24,7 +24,7 @@ export function parseDimension(value) {
  * @param {Object} params
  * @param {Array} params.standardRows - 标准导线行 [{ gauge, type, od, qty }, ...]
  * @param {Array} params.specialRows - 自定义线径行 [{ od, qty }, ...]
- * @param {Array} params.wrapRows - 包裹行 [{ thick }, ...]
+ * @param {Array} params.wrapRows - 覆盖物层 [{ thick }, ...]
  * @param {string|number} params.toleranceValue - 容差值（100-200）
  * @param {string|number} params.scoreValue - 模拟次数（1-100）
  * @returns {{ ok: boolean, wireRadii: number[], totalWrappingThickness: number, numSimulations: number, toleranceFactor: number, warnings: string[] }}

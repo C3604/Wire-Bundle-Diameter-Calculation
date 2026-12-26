@@ -372,6 +372,7 @@ class I18nManager {
       const translation = this.getMessage(key);
       if (translation) {
         el.setAttribute("title", translation);
+        if (el.classList.contains("icon-action")) el.setAttribute("aria-label", translation);
       }
     });
   }

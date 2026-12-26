@@ -41,7 +41,7 @@
     "description": "配置页计算次数描述"
   },
   "extDescription": {
-    "message": "基于二维圆形填充的线束直径估算工具，支持多规格导线、包裹物层、可视化与配置管理。",
+    "message": "基于二维圆形填充的线束直径估算工具，支持多规格导线、覆盖物层、可视化与配置管理。",
     "description": "扩展描述"
   },
   "app": {
@@ -185,24 +185,24 @@
     "description": "删除列标题"
   },
   "calc_group_wrap_title": {
-    "message": "包裹物",
-    "description": "包裹物区域标题"
+    "message": "覆盖物",
+    "description": "覆盖物区域标题"
   },
   "calc_group_wrap_button_add": {
     "message": "增加",
-    "description": "增加包裹物按钮"
+    "description": "增加覆盖物按钮"
   },
   "calc_group_wrap_button_reset": {
     "message": "重置",
-    "description": "重置包裹物按钮"
+    "description": "重置覆盖物按钮"
   },
   "calc_group_wrap_button_add_tooltip": {
-    "message": "增加一层包裹物",
-    "description": "增加包裹物按钮的提示文本"
+    "message": "增加一层覆盖物",
+    "description": "增加覆盖物按钮的提示文本"
   },
   "calc_group_wrap_button_reset_tooltip": {
-    "message": "重置包裹物表格内容为默认值",
-    "description": "重置包裹物按钮的提示文本"
+    "message": "重置覆盖物表格内容为默认值",
+    "description": "重置覆盖物按钮的提示文本"
   },
   "calc_group_wrap_table_header_index": {
     "message": "序号",
@@ -249,16 +249,16 @@
     "description": "输入统计区域标题"
   },
   "calc_group_stats_wire_count": {
-    "message": "总导线数量：",
+    "message": "导线总数",
     "description": "总导线数量标签"
   },
   "calc_group_stats_wrap_count": {
-    "message": "总包裹物层数：",
-    "description": "总包裹物层数标签"
+    "message": "覆盖物层数",
+    "description": "总覆盖物层数标签"
   },
   "calc_group_stats_wrap_thickness": {
-    "message": "总包裹物厚度：",
-    "description": "总包裹物厚度标签"
+    "message": "覆盖物总厚度",
+    "description": "总覆盖物厚度标签"
   },
   "calc_group_result_title": {
     "message": "直径计算详情",
@@ -336,7 +336,7 @@
     "message": "{kind}第 {row} 行：请输入整数数量及 1e-8 至 1e12 mm 的外径。"
   },
   "calc_message_invalid_wrap_row": {
-    "message": "第 {row} 层包裹物：请输入有效的非负厚度。"
+    "message": "第 {row} 层覆盖物：请输入有效的非负厚度。"
   },
   "calc_message_invalid_tolerance": {
     "message": "请输入 100 至 200 之间的整数公差。"
@@ -425,8 +425,8 @@
     "description": "自定义线径列标题"
   },
   "history_table_header_wrapping": {
-    "message": "包裹物",
-    "description": "包裹物列标题"
+    "message": "覆盖物",
+    "description": "覆盖物列标题"
   },
   "history_table_header_tolerance": {
     "message": "制造公差",
@@ -637,11 +637,11 @@
     "description": "计算详情表格中的平均线径行标签"
   },
   "calc_result_details_tooltip_theoretical": {
-    "message": "仅基于导线堆叠模拟计算的理论直径 (不含包裹物和公差)",
+    "message": "仅基于导线堆叠模拟计算的理论直径 (不含覆盖物和公差)",
     "description": "理论直径值的提示文本"
   },
   "calc_result_details_tooltip_final": {
-    "message": "包含包裹物厚度和制造公差的最终计算直径",
+    "message": "包含覆盖物厚度和制造公差的最终计算直径",
     "description": "最终计算直径值的提示文本"
   },
   "calc_results_chart_title": {
@@ -681,7 +681,7 @@
     "description": "重置所有输入时的确认信息"
   },
   "calc_result_highlight_tooltip": {
-    "message": "向上取整的最终平均直径，括号内为包含包裹物和公差的实际计算值 (保留两位小数)",
+    "message": "向上取整的最终平均直径，括号内为包含覆盖物和公差的实际计算值 (保留两位小数)",
     "description": "高亮显示的平均直径结果的提示文本"
   },
   "calc_result_error": {
@@ -761,8 +761,8 @@
     "description": "CSV文件中的自定义线径列表头"
   },
   "history_csv_header_wrapping": {
-    "message": "包裹物",
-    "description": "CSV文件中的包覆物列表头"
+    "message": "覆盖物",
+    "description": "CSV文件中的覆盖物列表头"
   },
   "history_csv_header_tolerance": {
     "message": "制造公差 (%)",
@@ -896,5 +896,10 @@
   "feedback_close": {"message":"关闭"},
   "changelog_load_error": {"message":"无法加载更新日志。"},
   "export_preview_close": {"message":"关闭预览"},
-  "export_preview_alt": {"message":"导出的计算结果"}
+  "export_preview_alt": {"message":"导出的计算结果"},
+  "history_export_csv_action": { "message": "导出 CSV" },
+  "history_empty": {"message":"暂无计算记录"},
+  "calc_chart_run": {"message":"模拟 {index}"},
+  "calc_chart_diameter": {"message":"模拟直径 (mm)"},
+  "calc_export_requires_result": {"message":"计算后可导出结果"}
 }

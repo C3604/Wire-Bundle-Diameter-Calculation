@@ -7,13 +7,15 @@ import {
 } from "../../logic/wireManager.js";
 import i18n from "../../i18n/index.js";
 import { showToast, showConfirm } from "../../components/feedback.js";
+import { actionIcon, createIconButton } from "../../components/actionIcons.js";
 import { remove } from "../../services/storage.js";
 import { parseDimension } from "../calc/inputCollector.js";
 import { isSupportedWireDiameter } from "../../utils/mathUtils.js";
 import { loadUserCustomWires, saveUserCustomWires, importUserConfig, STORAGE_KEY } from "./wiresStore.js";
 
 // 当前配置页的导线草稿
-let currentDisplayData = [];
+let currentDisplayData = null;
+const simulationDraft = new Map();
 
 
 // 用于存储当前重复的线规值 (存储的是 gauge 字符串)
@@ -53,11 +55,11 @@ export function renderConfigPage(container) {
         <!-- 左侧：自定义标准导线配置区 -->
         <div class="group-config-table" id="group-config-table">
           <div class="group-title">
-            <div class="title-container"><span class="emoji">⚙️</span><span data-i18n="config_standard_wires_title">自定义标准导线</span></div>
+            <div class="title-container"><span data-i18n="config_standard_wires_title">自定义标准导线</span></div>
             <div class="group-actions">
-              <button class="calc-table-btn" id="add-new-wire-btn-cfg"><span class="emoji">✨</span><span class="text" data-i18n="common_add">新增</span></button>
-              <button class="calc-table-btn" id="save-config-btn-cfg"><span class="emoji">💾</span><span class="text" data-i18n="common_save">保存</span></button>
-              <button class="calc-table-btn btn-danger" id="restore-defaults-btn-cfg"><span class="emoji">🔄</span><span class="text" data-i18n="config_standard_wires_button_restore_defaults">恢复默认</span></button>
+              <button type="button" class="calc-table-btn icon-action" id="add-new-wire-btn-cfg" data-i18n-title="common_add" title="新增">${actionIcon("add")}</button>
+              <button type="button" class="calc-table-btn icon-action" id="save-config-btn-cfg" data-i18n-title="common_save" title="保存">${actionIcon("save")}</button>
+              <button type="button" class="calc-table-btn btn-danger icon-action" id="restore-defaults-btn-cfg" data-i18n-title="config_standard_wires_button_restore_defaults" title="恢复默认">${actionIcon("reset")}</button>
             </div>
           </div>
           <div class="calc-table-content" id="config-table-content">
@@ -90,10 +92,10 @@ export function renderConfigPage(container) {
         <!-- 右侧：模拟参数配置区域 -->
         <div class="group-simulation-params" id="layout-simulation-params">
           <div class="group-title">
-            <div class="title-container"><span class="emoji">🎮</span><span data-i18n="config_simulation_params_title">模拟参数配置</span></div>
+            <div class="title-container"><span data-i18n="config_simulation_params_title">模拟参数配置</span></div>
             <div class="group-actions">
-              <button class="calc-table-btn" id="save-sim-params-btn"><span class="emoji">💾</span><span class="text" data-i18n="config_simulation_params_button_save">保存</span></button>
-              <button class="calc-table-btn btn-danger" id="restore-sim-params-btn"><span class="emoji">🔄</span><span class="text" data-i18n="config_simulation_params_button_restore_defaults">恢复默认</span></button>
+              <button type="button" class="calc-table-btn icon-action" id="save-sim-params-btn" data-i18n-title="config_simulation_params_button_save" title="保存">${actionIcon("save")}</button>
+              <button type="button" class="calc-table-btn btn-danger icon-action" id="restore-sim-params-btn" data-i18n-title="config_simulation_params_button_restore_defaults" title="恢复默认">${actionIcon("reset")}</button>
             </div>
           </div>
           <div class="simulation-params-content">
@@ -104,7 +106,7 @@ export function renderConfigPage(container) {
                   <summary data-i18n-title="sidebar_tooltip_help" title="帮助"></summary>
                   <p data-i18n="config_simulation_params_params_sim_count_description"></p>
                 </details>
-                <button class="param-reset-btn" data-param="sim-count" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">🔄</button>
+                <button type="button" class="param-reset-btn icon-action" data-param="sim-count" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">${actionIcon("reset")}</button>
               </div>
               <div class="drag-area-content">
                 <input aria-labelledby="sim-count-label" type="range" id="sim-count-range" class="drag-area-range">
@@ -121,7 +123,7 @@ export function renderConfigPage(container) {
                   <summary data-i18n-title="sidebar_tooltip_help" title="帮助"></summary>
                   <p data-i18n="config_simulation_params_params_pi_description"></p>
                 </details>
-                <button class="param-reset-btn" data-param="pi" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">🔄</button>
+                <button type="button" class="param-reset-btn icon-action" data-param="pi" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">${actionIcon("reset")}</button>
               </div>
               <div class="drag-area-content">
                 <input aria-labelledby="pi-label" type="range" id="pi-range" class="drag-area-range">
@@ -139,7 +141,7 @@ export function renderConfigPage(container) {
                   <summary data-i18n-title="sidebar_tooltip_help" title="帮助"></summary>
                   <p data-i18n="config_simulation_params_params_r2r1_description"></p>
                 </details>
-                <button class="param-reset-btn" data-param="r2r1" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">🔄</button>
+                <button type="button" class="param-reset-btn icon-action" data-param="r2r1" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">${actionIcon("reset")}</button>
               </div>
               <div class="drag-area-content">
                 <input aria-labelledby="r2r1-label" type="range" id="r2r1-range" class="drag-area-range">
@@ -157,7 +159,7 @@ export function renderConfigPage(container) {
                   <summary data-i18n-title="sidebar_tooltip_help" title="帮助"></summary>
                   <p data-i18n="config_simulation_params_params_acceleration_description"></p>
                 </details>
-                <button class="param-reset-btn" data-param="accel" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">🔄</button>
+                <button type="button" class="param-reset-btn icon-action" data-param="accel" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">${actionIcon("reset")}</button>
               </div>
               <div class="drag-area-content">
                 <input aria-labelledby="accel-label" type="range" id="accel-range" class="drag-area-range">
@@ -175,7 +177,7 @@ export function renderConfigPage(container) {
                   <summary data-i18n-title="sidebar_tooltip_help" title="帮助"></summary>
                   <p data-i18n="config_simulation_params_params_weight_factor_description"></p>
                 </details>
-                <button class="param-reset-btn" data-param="weight" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">🔄</button>
+                <button type="button" class="param-reset-btn icon-action" data-param="weight" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">${actionIcon("reset")}</button>
               </div>
               <div class="drag-area-content">
                 <input aria-labelledby="weight-label" type="range" id="weight-range" class="drag-area-range">
@@ -193,7 +195,7 @@ export function renderConfigPage(container) {
                   <summary data-i18n-title="sidebar_tooltip_help" title="帮助"></summary>
                   <p data-i18n="config_simulation_params_params_convergence_threshold_description"></p>
                 </details>
-                <button class="param-reset-btn" data-param="conv" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">🔄</button>
+                <button type="button" class="param-reset-btn icon-action" data-param="conv" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">${actionIcon("reset")}</button>
               </div>
               <div class="drag-area-content">
                 <input aria-labelledby="conv-label" type="range" id="conv-range" class="drag-area-range">
@@ -211,7 +213,7 @@ export function renderConfigPage(container) {
                   <summary data-i18n-title="sidebar_tooltip_help" title="帮助"></summary>
                   <p data-i18n="config_simulation_params_params_max_iterations_run_description"></p>
                 </details>
-                <button class="param-reset-btn" data-param="max-iter-run" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">🔄</button>
+                <button type="button" class="param-reset-btn icon-action" data-param="max-iter-run" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">${actionIcon("reset")}</button>
               </div>
               <div class="drag-area-content">
                 <input aria-labelledby="max-iter-run-label" type="range" id="max-iter-run-range" class="drag-area-range">
@@ -229,7 +231,7 @@ export function renderConfigPage(container) {
                   <summary data-i18n-title="sidebar_tooltip_help" title="帮助"></summary>
                   <p data-i18n="config_simulation_params_params_max_iterations_step_description"></p>
                 </details>
-                <button class="param-reset-btn" data-param="max-iter-step" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">🔄</button>
+                <button type="button" class="param-reset-btn icon-action" data-param="max-iter-step" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">${actionIcon("reset")}</button>
               </div>
               <div class="drag-area-content">
                 <input aria-labelledby="max-iter-step-label" type="range" id="max-iter-step-range" class="drag-area-range">
@@ -247,7 +249,7 @@ export function renderConfigPage(container) {
                   <summary data-i18n-title="sidebar_tooltip_help" title="帮助"></summary>
                   <p data-i18n="config_simulation_params_params_container_adjust_description"></p>
                 </details>
-                <button class="param-reset-btn" data-param="container-adjust" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">🔄</button>
+                <button type="button" class="param-reset-btn icon-action" data-param="container-adjust" data-i18n-title="config_simulation_params_reset_button_title" title="恢复此参数为默认值">${actionIcon("reset")}</button>
               </div>
               <div class="drag-area-content">
                 <input aria-labelledby="container-adjust-label" type="range" id="container-adjust-range" class="drag-area-range">
@@ -264,8 +266,8 @@ export function renderConfigPage(container) {
       <div class="history-save-option">
         <!-- 占位元素-->
       </div>
-      <button class="action-bar-btn" id="import-config-btn-cfg"><span class="emoji">📥</span><span class="text" data-i18n="config_standard_wires_button_import">导入配置</span></button>
-      <button class="action-bar-btn" id="export-config-btn-cfg"><span class="emoji">📤</span><span class="text" data-i18n="config_standard_wires_button_export">导出配置</span></button>
+      <button type="button" class="action-bar-btn icon-action" id="import-config-btn-cfg" data-i18n-title="config_standard_wires_button_import" title="导入配置">${actionIcon("upload")}</button>
+      <button type="button" class="action-bar-btn icon-action" id="export-config-btn-cfg" data-i18n-title="config_standard_wires_button_export" title="导出配置">${actionIcon("download")}</button>
     </div>
   `;
 
@@ -338,9 +340,7 @@ export function renderConfigPage(container) {
       diameterTd.appendChild(diameterInput);
       // 操作单元格
       const actionTd = tr.insertCell();
-      const deleteBtn = document.createElement("button");
-      deleteBtn.innerHTML = "❌";
-      deleteBtn.className = "btn-icon btn-danger";
+      const deleteBtn = createIconButton("delete", "config_standard_wires_table_delete_row", "btn-icon btn-danger");
       deleteBtn.dataset.index = index;
       deleteBtn.addEventListener("click", () => {
         currentDisplayData.splice(index, 1);
@@ -348,9 +348,6 @@ export function renderConfigPage(container) {
         const next = tableBody.rows[Math.min(index, tableBody.rows.length - 1)];
         (next?.querySelector("button") ?? addNewWireBtn).focus();
       });
-      deleteBtn.title = i18n.getMessage(
-        "config_standard_wires_table_delete_row",
-      );
       actionTd.appendChild(deleteBtn);
       tableBody.appendChild(tr);
     });
@@ -375,7 +372,7 @@ export function renderConfigPage(container) {
 
   function loadInitialData() {
     // 配置界面只显示自定义内容
-    currentDisplayData = loadUserCustomWires();
+    currentDisplayData ??= loadUserCustomWires();
     renderTable();
   }
 
@@ -481,10 +478,13 @@ function handleImportConfig(container, renderTable) {
           return;
         }
 
+        currentDisplayData = result;
+        simulationDraft.clear();
         if (container.querySelector("#group-config-table") === configTable) {
-          currentDisplayData = result;
           renderTable();
           loadSimulationParams();
+        } else if (container.querySelector("#group-config-table")) {
+          renderConfigPage(container);
         }
         showToast(i18n.getMessage("config_import_success"), "success");
       } catch (error) {
@@ -556,18 +556,30 @@ function bindSimulationParams(container) {
     range.step = spec.step;
     const read = () => normalizeSimulationParameter(parseDimension(input.value), spec);
     const display = (value) => { range.value = input.value = value; };
+    const editValue = (value) => {
+      display(value);
+      simulationDraft.set(spec.key, input.value);
+    };
     display(params[spec.key]);
-    range.addEventListener("input", () => display(Number(range.value)));
-    input.addEventListener("input", () => { range.value = read(); });
-    input.addEventListener("blur", () => display(read()));
+    if (simulationDraft.has(spec.key)) {
+      input.value = simulationDraft.get(spec.key);
+      range.value = read();
+    }
+    range.addEventListener("input", () => editValue(Number(range.value)));
+    input.addEventListener("input", () => {
+      range.value = read();
+      simulationDraft.set(spec.key, input.value);
+    });
+    input.addEventListener("blur", () => editValue(read()));
     container.querySelector('.param-reset-btn[data-param="' + id + '"]')
-      .addEventListener("click", () => display(spec.initial));
+      .addEventListener("click", () => editValue(spec.initial));
     readParams.push(() => [spec.key, read()]);
   }
 
   container.querySelector("#save-sim-params-btn").addEventListener("click", () => {
     try {
       saveSimulationParameters(Object.fromEntries(readParams.map((read) => read())));
+      simulationDraft.clear();
       loadSimulationParams();
       showToast(i18n.getMessage("config_simulation_params_message_saved"), "success");
     } catch (error) {
@@ -580,6 +592,7 @@ function bindSimulationParams(container) {
     const ok = await showConfirm(i18n.getMessage("config_simulation_params_message_confirm_restore"));
     if (ok) {
       restoreDefaultSimulationParameters();
+      simulationDraft.clear();
       if (restoreButton.isConnected) loadSimulationParams();
       showToast(i18n.getMessage("config_simulation_params_message_restored"), "success");
     }

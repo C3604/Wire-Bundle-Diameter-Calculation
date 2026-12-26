@@ -8,6 +8,7 @@ import {
 import { renderHistoryPage } from "./history/HistoryPage.js";
 import { renderConfigPage } from "./config/ConfigPage.js";
 import i18n from "../i18n/index.js";
+import { actionIcon } from "../components/actionIcons.js";
 import { bindOverlayClose, rememberPopupSize } from "../utils/domUtils.js";
 import { showToast } from "../components/feedback.js";
 import globalKeyManager from "./common/globalKeyManager.js";
@@ -42,6 +43,20 @@ document.addEventListener("DOMContentLoaded", async function () {
   const btnConfig = document.getElementById("btn-config");
   const btnHelp = document.getElementById("btn-help");
   const btnLanguage = document.getElementById("btn-language");
+
+  const navigation = { calc: btnCalc, history: btnHistory, config: btnConfig };
+  for (const [pageId, icon] of Object.entries({ calc: "calculate", history: "history", config: "settings" })) {
+    navigation[pageId].querySelector(".nav-icon").innerHTML = actionIcon(icon);
+  }
+  function updateNavigation() {
+    for (const [pageId, button] of Object.entries(navigation)) {
+      const selected = currentPageId === pageId;
+      button.classList.toggle("active", selected);
+      button.setAttribute("aria-label", i18n.getMessage("sidebar_button_" + pageId));
+      if (selected) button.setAttribute("aria-current", "page");
+      else button.removeAttribute("aria-current");
+    }
+  }
 
   let currentPageId = null; // 用于追踪当前活动页面
 
@@ -94,12 +109,13 @@ document.addEventListener("DOMContentLoaded", async function () {
     const label = currentLang === "zh_CN" ? "EN" : "简中";
     btnLanguage.textContent = label;
     btnLanguage.setAttribute("title", i18n.getMessage("language_switch"));
+    btnLanguage.setAttribute("aria-label", btnLanguage.title);
   }
 
   // Load and set SVG icon for collapseBtn
   loadSvgIcon(collapseBtn, "SideOpen_Close");
   if (btnHelp) {
-    btnHelp.innerHTML = `<span class="emoji">❓</span>`;
+    btnHelp.innerHTML = actionIcon("help");
     btnHelp.setAttribute("title", i18n.getMessage("sidebar_tooltip_help"));
   }
 
@@ -183,7 +199,8 @@ document.addEventListener("DOMContentLoaded", async function () {
   });
 
   // 页面切换逻辑
-  function showPage(pageId) {
+  function showPage(pageId, refresh = false) {
+    if (currentPageId === pageId && !refresh) return;
     // 切页前：若当前是计算页，同步 flush 未落盘状态并作废会话，防止异步回调污染
     if (currentPageId === "calc") {
       try { flushCalcPageState(); } catch (e) { console.warn("flushCalcPageState 失败:", e); }
@@ -195,6 +212,7 @@ document.addEventListener("DOMContentLoaded", async function () {
       oldStyles.remove();
     }
     currentPageId = pageId;
+    updateNavigation();
     globalKeyManager.setCurrentPage(pageId);
     if (!mainContent) {
       console.error("showPage: mainContent 未找到！");
@@ -350,7 +368,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
     // 重新渲染当前页面以更新动态文本
     if (currentPageId) {
-      showPage(currentPageId);
+      showPage(currentPageId, true);
     }
     // 更新版本显示
     displayAppVersion();

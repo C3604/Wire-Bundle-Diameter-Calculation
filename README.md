@@ -13,7 +13,7 @@ An Edge and Chrome extension for estimating wire bundle diameters, available in 
 - **标准导线**：按德标、美标、日标选择系列与线规，自动带出外径；支持保存自定义导线。
 - **高速导线**：内置高速线型号库，选型号后自动填入类型与标称外径。
 - **自定义线径**：直接输入任意外径与数量。
-- **截面模拟**：按包裹厚度与制造公差模拟排布，输出截面图、最小／最大／平均线径与趋势曲线。
+- **截面模拟**：按覆盖物厚度与制造公差模拟排布，输出截面图、最小／最大／平均线径与趋势曲线。
 - **结果导出**：复制结果或下载为 PNG。
 - **历史记录**：可选保存计算记录，支持导出 CSV 与清空。
 - **配置与备份**：调整模拟参数、恢复默认、导入导出 JSON。
@@ -22,7 +22,7 @@ An Edge and Chrome extension for estimating wire bundle diameters, available in 
 - **Standard wires**: pick series and gauge for German, US or Japanese standards, with OD filled in automatically. Custom wires can be saved.
 - **High-speed wires**: a built-in model library fills in type and nominal OD once a model is selected.
 - **Custom diameters**: enter any OD and quantity directly.
-- **Cross-section simulation**: simulates the packing with wrap thickness and tolerance, then reports the cross-section view, min/max/average diameters and a trend chart.
+- **Cross-section simulation**: simulates the packing with covering thickness and tolerance, then reports the cross-section view, min/max/average diameters and a trend chart.
 - **Export**: copy the result or download it as a PNG.
 - **History**: optionally save calculations, export a CSV or clear the list.
 - **Settings and backup**: adjust simulation parameters, restore defaults, import and export JSON.
@@ -42,9 +42,9 @@ An Edge and Chrome extension for estimating wire bundle diameters, available in 
 
 ## 使用 / Usage
 
-在计算页添加标准导线、高速导线或自定义线径，填写包裹厚度和制造公差，再计算截面与直径。结果可复制或下载为 PNG。配置页支持保存自定义导线、修改模拟参数、恢复默认以及导入导出 JSON。勾选保存历史后，可在历史页查看记录、导出 CSV 或清空历史。详细说明见扩展侧栏的帮助页面。
+在计算页添加标准导线、高速导线或自定义线径，填写覆盖物厚度和制造公差，再计算截面与直径。结果可复制或下载为 PNG。配置页支持保存自定义导线、修改模拟参数、恢复默认以及导入导出 JSON。勾选保存历史后，可在历史页查看记录、导出 CSV 或清空历史。详细说明见扩展侧栏的帮助页面。
 
-Add standard wires, high-speed wires or custom diameters, set wrapping and tolerance, then calculate the diameter and cross-section. Copy the result image or download a PNG. In Settings, save custom wires, adjust simulation parameters, restore defaults or import and export JSON. Enable Save History to review calculations, export a CSV or clear history. Open Help in the extension sidebar for instructions.
+Add standard wires, high-speed wires or custom diameters, set covering and tolerance, then calculate the diameter and cross-section. Copy the result image or download a PNG. In Settings, save custom wires, adjust simulation parameters, restore defaults or import and export JSON. Enable Save History to review calculations, export a CSV or clear history. Open Help in the extension sidebar for instructions.
 
 ## 目录结构 / Project structure
 

@@ -21,8 +21,8 @@
     },
     {
       "id": "wrapping",
-      "title": "Wrapping and manufacturing tolerance",
-      "text": "Enter each wrapping layer’s thickness in millimeters. The diameter increases by twice the total thickness. Manufacturing tolerance ranges from 100% to 200% and defaults to 110%. It multiplies the diameter including wrapping. A single unwrapped wire uses its own outside diameter."
+      "title": "Covering and manufacturing tolerance",
+      "text": "Enter each covering layer’s thickness in millimeters. The diameter increases by twice the total thickness. Manufacturing tolerance ranges from 100% to 200% and defaults to 110%. It multiplies the diameter including covering. A single wire without covering uses its own outside diameter."
     },
     {
       "id": "results",
@@ -32,12 +32,12 @@
     {
       "id": "image",
       "title": "Export the result image",
-      "text": "After a successful calculation, select Export Result in the bottom bar. The preview lets you copy the image or download a PNG."
+      "text": "After a successful calculation, select the image icon in the bottom bar. The preview lets you copy the image or download a PNG."
     },
     {
       "id": "history",
       "title": "History and CSV",
-      "text": "Enable Save History to keep successful calculations. History retains up to 200 recent records with timestamps, wires, wrapping, tolerance and diameters. Select Export to download a CSV or confirm Clear History to empty the list."
+      "text": "Enable Save History to keep successful calculations. History retains up to 200 recent records with timestamps, wires, covering, tolerance and diameters. Select the download icon to export a CSV. Select the trash icon and confirm to clear history."
     },
     {
       "id": "config",
@@ -47,7 +47,7 @@
     {
       "id": "parameters",
       "title": "Simulation parameters",
-      "text": "Use the slider, numeric field or individual reset button for each parameter. Select Save to apply changes, or restore all defaults."
+      "text": "Use the slider, numeric field or individual reset button for each parameter. Unsaved settings remain available when switching pages in the same window. Select Save to apply changes, or restore all defaults."
     },
     {
       "id": "language",
